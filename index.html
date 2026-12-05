@@ -846,28 +846,30 @@
             <div class="grid-2" style="margin-bottom: 0;">
                 <form onsubmit="submitFeedback(event)">
                     <div class="form-group">
-                        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
-                        <input type="text" id="citizenName" required placeholder="उदा. रमेश पाटील">
-                    </div>
-                    <div class="form-group">
-                        <label>मोबाईल क्रमांक / Mobile Number *</label>
-                        <input type="tel" id="citizenMobile" required placeholder="१० अंकी मोबाईल नंबर">
-                    </div>
-                    <div class="form-group">
-                        <label>प्रकार निवडा / Category *</label>
-                        <select id="feedbackType">
-                            <option value="तक्रार (Grievance)">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
-                            <option value="सूचना (Suggestion)">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
-                            <option value="स्वयंसेवक (Volunteer)">स्वयंसेवक बना (अभियानात सहभाग)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>सविस्तर तपशील / Message *</label>
-                        <textarea id="citizenMsg" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
-                    </div>
-                    <button type="submit" class="btn">ऑनलाइन नोंदवा / Submit</button>
-                    <p id="formResponse" style="color: green; font-weight: 600; margin-top: 10px;"></p>
-                </form>
+<form action="https://formspree.io/f/mqpbkkbk" method="POST">
+    <div class="form-group">
+        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
+        <input type="text" name="name" required placeholder="उदा. रमेश पाटील">
+    </div>
+    <div class="form-group">
+        <label>मोबाईल क्रमांक / Mobile Number *</label>
+        <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+    </div>
+    <div class="form-group">
+        <label>प्रकार निवडा / Category *</label>
+        <select name="category">
+            <option value="तक्रार - पाणीपुरवठा / स्वच्छता / दिवाबत्ती">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
+            <option value="गावाच्या विकासासाठी सूचना / अभिप्राय">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
+            <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>सविस्तर तपशील / Message *</label>
+        <textarea name="message" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
+    </div>
+
+    <button type="submit" class="btn">ऑनलाइन नोंदवा / Submit</button>
+</form>
 
                 <div>
                     <h4>संपर्क व कार्यालयीन पत्ता</h4>
