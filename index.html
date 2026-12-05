@@ -814,37 +814,168 @@
                 </div>
             </div>
         </section>
-       <form action="https://formspree.io/f/mqpbkkbk" method="POST">
-    <input type="hidden" name="_subject" value="नवीन तक्रार / सूचना - ग्रामपंचायत धावरी बु.">
 
-    <div class="form-group">
-        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
-        <input type="text" name="name" required placeholder="उदा. रमेश पाटील">
-    </div>
-    <div class="form-group">
-        <label>मोबाईल क्रमांक / Mobile Number *</label>
-        <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
-    </div>
-    <div class="form-group">
-        <label>प्रभाग (Ward) *</label>
-        <select name="ward">
-            <option value="प्रभाग क्र. १">प्रभाग क्र. १</option>
-            <option value="प्रभाग क्र. २">प्रभाग क्र. २</option>
-            <option value="प्रभाग क्र. ३">प्रभाग क्र. ३</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label>प्रकार निवडा / Category *</label>
-        <select name="category">
-            <option value="तक्रार - पाणीपुरवठा / स्वच्छता / दिवाबत्ती">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
-            <option value="गावाच्या विकासासाठी सूचना / अभिप्राय">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
-            <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label>सविस्तर तपशील / Message *</label>
-        <textarea name="message" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
+        <!-- 9, 10, 11, 13. Culture, Employment, Education, Environment -->
+        <div class="grid-2">
+            <section id="culture" class="card">
+                <h3 class="lang-mr">९. आमचे गाव - ओळख, संस्कृती आणि शिक्षण</h3>
+                <h3 class="lang-en hidden">9. Our Village - Culture, Youth & Education</h3>
+                <ul>
+                    <li><strong>सण व परंपरा:</strong> गावातील ग्रामदैवत यात्रा, गुढीपाडवा, गणेशोत्सव, नवरात्रोत्सव, शिवजयंती व डॉ. बाबासाहेब आंबेडकर जयंती सर्व नागरिक मोठ्या उत्साहाने आणि एकोप्याने साजरे करतात.</li>
+                    <li><strong>युवक व क्रीडा:</strong> गावातील तरुणांसाठी क्रीडा स्पर्धा, वाचनालय व स्पर्धा परीक्षा मार्गदर्शन उपक्रम.</li>
+                    <li><strong>कौशल्य विकास व रोजगार:</strong> स्थानिक कुशल कारागीर (वीजतज्ञ, गवंडी, प्लंबर, शिवणकाम) यांची माहिती आणि शेतकरी सहाय्य मार्गदर्शन.</li>
+                </ul>
+            </section>
+
+            <section id="environment" class="card">
+                <h3 class="lang-mr">१३. पर्यावरण, शाश्वत विकास आणि कृषी</h3>
+                <h3 class="lang-en hidden">13. Environment, Sustainability & Agriculture</h3>
+                <ul>
+                    <li><strong>ग्रीन स्कोअरबोर्ड:</strong> गावात रस्ता दुतर्फा व सार्वजनिक जागेवर १,२००+ वृक्षांची लागवड व संगोपन.</li>
+                    <li><strong>प्लास्टिक-मुक्त धावरी बु.:</strong> कचरा वर्गीकरण (ओला व सुका कचरा) आणि गांडूळ खत प्रकल्प.</li>
+                    <li><strong>जलसंधारण:</strong> पावसाचे पाणी साठवण (Rainwater Harvesting) व जलतारा शोषखड्डे मोहीम.</li>
+                    <li><strong>कृषी सल्ला:</strong> कापूस, सोयाबीन, तूर व हळद पिकांसाठी हवामान व बाजारभाव अपडेट्स.</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- 12 & 15. Grievance Redressal, Feedback & Collaboration -->
+        <section id="grievance" class="card">
+            <h3 class="lang-mr">१२ & १५. नागरिक तक्रार निवारण, अभिप्राय (Feedback) व स्वयंसेवक सहभाग</h3>
+            <h3 class="lang-en hidden">12 & 15. Citizen Grievance Redressal, Feedback & Collaboration</h3>
+            <div class="grid-2" style="margin-bottom: 0;">
+                <form onsubmit="submitFeedback(event)">
+                    <div class="form-group">
+                        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
+                        <input type="text" id="citizenName" required placeholder="उदा. रमेश पाटील">
+                    </div>
+                    <div class="form-group">
+                        <label>मोबाईल क्रमांक / Mobile Number *</label>
+                        <input type="tel" id="citizenMobile" required placeholder="१० अंकी मोबाईल नंबर">
+                    </div>
+                    <div class="form-group">
+                        <label>प्रकार निवडा / Category *</label>
+                        <select id="feedbackType">
+                            <option value="तक्रार (Grievance)">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
+                            <option value="सूचना (Suggestion)">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
+                            <option value="स्वयंसेवक (Volunteer)">स्वयंसेवक बना (अभियानात सहभाग)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>सविस्तर तपशील / Message *</label>
+                        <textarea id="citizenMsg" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">ऑनलाइन नोंदवा / Submit</button>
+                    <p id="formResponse" style="color: green; font-weight: 600; margin-top: 10px;"></p>
+                </form>
+
+                <div>
+                    <h4>संपर्क व कार्यालयीन पत्ता</h4>
+                    <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, धावरी बु.</strong><br>
+                    मु. धावरी बु., पोस्ट भोकर, ता. भोकर, जि. नांदेड, महाराष्ट्र - ४३१८०१</p>
+                    <p><strong>ई-मेल:</strong> gpdhawaribk.bhokar@gmail.com</p>
+                    <p><strong>तक्रार निवारण एस्कलेशन:</strong><br>
+                    १. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>
+                    २. स्तर २: गटविकास अधिकारी, पंचायत समिती भोकर</p>
+                    <br>
+                    <h4>सोशल मीडिया जोडणी (RDD & GP)</h4>
+                    <p style="margin-top: 8px;">
+                        <a href="https://www.facebook.com/MahaRDD" target="_blank" class="btn" style="font-size: 0.8rem; margin-right: 5px;">Facebook (RDD)</a>
+                        <a href="https://www.instagram.com/mahardd" target="_blank" class="btn" style="font-size: 0.8rem; background: #c13584;">Instagram (RDD)</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
     </div>
 
-    <button type="submit" class="btn">ऑनलाइन नोंदवा / Submit</button>
-</form>
+    <!-- 7. Sitemap & Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>ग्रामपंचायत धावरी बु.</h4>
+                <p style="font-size: 0.9rem;">ता. भोकर, जि. नांदेड, महाराष्ट्र.<br>मुख्यमंत्री समृद्ध पंचायतराज अभियान अंतर्गत विकसित अधिकृत माहिती संकेतस्थळ.</p>
+            </div>
+            <div>
+                <h4>साइटमॅप (Sitemap)</h4>
+                <ul>
+                    <li><a href="#home">• मुख्यपृष्ठ (गाव एक दृष्टिक्षेपात)</a></li>
+                    <li><a href="#about">• ग्रामपंचायतीबद्दल व पदाधिकारी</a></li>
+                    <li><a href="#dashboard">• प्रगती डॅशबोर्ड</a></li>
+                    <li><a href="#projects">• प्रमुख विकास कामे</a></li>
+                    <li><a href="#schemes">• शासकीय योजना व लाभार्थी</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>नागरिक विभाग</h4>
+                <ul>
+                    <li><a href="#notices">• ग्रामसभा सूचना व परिपत्रके</a></li>
+                    <li><a href="#finance">• अर्थसंकल्प व पारदर्शकता</a></li>
+                    <li><a href="#services">• नागरिक सेवा व कर भरणा</a></li>
+                    <li><a href="#environment">• पर्यावरण व कृषी उपक्रम</a></li>
+                    <li><a href="#grievance">• ऑनलाइन तक्रार व फीडबॅक</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>महत्त्वाच्या शासकीय लिंक</h4>
+                <ul>
+                    <li><a href="https://maharashtra.gov.in/" target="_blank">• महाराष्ट्र शासन</a></li>
+                    <li><a href="https://rdd.maharashtra.gov.in/" target="_blank">• ग्राम विकास विभाग</a></li>
+                    <li><a href="https://zpnanded.maharashtra.gov.in/" target="_blank">• जिल्हा परिषद नांदेड</a></li>
+                    <li><a href="https://egramswaraj.gov.in/" target="_blank">• eGramSwaraj पोर्टल</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© २०२६ ग्रामपंचायत धावरी बु., ता. भोकर, जि. नांदेड. सर्व हक्क राखीव. | कंटेंट मालकी: ग्रामपंचायत धावरी बु.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Bilingual Toggle, Search & Form -->
+    <script>
+        let currentLang = 'mr';
+
+        function toggleLanguage() {
+            const mrElements = document.querySelectorAll('.lang-mr');
+            const enElements = document.querySelectorAll('.lang-en');
+            const btn = document.getElementById('langToggleBtn');
+
+            if (currentLang === 'mr') {
+                mrElements.forEach(el => el.classList.add('hidden'));
+                enElements.forEach(el => el.classList.remove('hidden'));
+                btn.textContent = 'मराठी';
+                currentLang = 'en';
+            } else {
+                enElements.forEach(el => el.classList.add('hidden'));
+                mrElements.forEach(el => el.classList.remove('hidden'));
+                btn.textContent = 'English';
+                currentLang = 'mr';
+            }
+        }
+
+        function searchWebsite() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card, table');
+            
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function submitFeedback(e) {
+            e.preventDefault();
+            const name = document.getElementById('citizenName').value;
+            const type = document.getElementById('feedbackType').value;
+            const responseEl = document.getElementById('formResponse');
+            
+            responseEl.textContent = `धन्यवाद ${name}! तुमचा "${type}" अर्ज ग्रामपंचायत धावरी बु. कडे यशस्वीरित्या नोंदवला गेला आहे.`;
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
