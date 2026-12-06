@@ -34,6 +34,11 @@
             line-height: 1.6;
         }
 
+        /* Clickable photos */
+        img {
+            cursor: pointer;
+        }
+
         /* Top Government Bar */
         .top-bar {
             background-color: #07364b;
@@ -60,7 +65,7 @@
         .lang-search {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
@@ -73,6 +78,21 @@
             cursor: pointer;
             font-weight: 600;
             font-size: 0.85rem;
+        }
+
+        .clear-btn {
+            background-color: #475569;
+            color: var(--white);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        .clear-btn:hover {
+            background-color: #334155;
         }
 
         .search-box {
@@ -277,7 +297,7 @@
         .hero {
             position: relative;
             background: linear-gradient(135deg, rgba(20, 83, 45, 0.92), rgba(22, 101, 52, 0.88), rgba(39, 174, 96, 0.85)),
-                        url('gp-building.jpeg') center/cover no-repeat;
+                        url('gpoffice.jpeg') center/cover no-repeat;
             color: var(--white);
             padding: 45px 5%;
             border-bottom: 4px solid var(--accent);
@@ -579,6 +599,58 @@
             background-color: var(--accent);
         }
 
+        /* Lightbox Modal for Photos */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .lightbox-modal.open {
+            display: flex;
+        }
+
+        .lightbox-modal img {
+            max-width: 92vw;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 3px solid var(--white);
+            background: #ffffff;
+            cursor: default;
+        }
+
+        .lightbox-caption {
+            color: #ffffff;
+            margin-top: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            max-width: 90vw;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            background: #c0392b;
+            color: #ffffff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
         /* Footer & Sitemap */
         footer {
             background-color: #0f172a;
@@ -630,9 +702,20 @@
         .hidden {
             display: none !important;
         }
+
+        .search-hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
+
+    <!-- Photo Lightbox Modal -->
+    <div id="photoLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="बंद करा">&times;</button>
+        <img id="lightboxImg" src="" alt="">
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
 
     <!-- Top Bar -->
     <div class="top-bar">
@@ -643,6 +726,7 @@
         </div>
         <div class="lang-search">
             <input type="text" id="searchInput" class="search-box" placeholder="वेबसाइटवर शोधा... / Search..." onkeyup="searchWebsite()" oninput="searchWebsite()">
+            <button class="clear-btn" onclick="clearSearch()" id="clearSearchBtn">Clear</button>
             <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">English</button>
         </div>
     </div>
@@ -718,7 +802,7 @@
         </marquee>
     </div>
 
-    <!-- Hero Section with Green Background & GP Building Photo -->
+    <!-- Hero Section with Green Background + GP Building Photo -->
     <section id="home" class="hero">
         <div class="hero-inner">
             <div>
@@ -794,10 +878,10 @@
             <h3 class="lang-mr">🖼️ विविध उपक्रम व सभा छायाचित्रे (Gram Sabha & Activities Gallery)</h3>
             <h3 class="lang-en hidden">🖼️ Gram Sabha & Village Activities Photo Gallery</h3>
             <p style="font-size: 0.9rem; color: #475569; margin-bottom: 14px;" class="lang-mr">
-                ग्रामपंचायत धावरी बु. अंतर्गत पार पडलेल्या ग्रामसभा, स्वच्छता मोहिमा, वृक्षारोपण आणि विकास कामांची छायाचित्रे:
+                ग्रामपंचायत धावरी बु. अंतर्गत पार पडलेल्या ग्रामसभा, पाणीपुरवठा व स्वच्छता मोहिमा, वृक्षारोपण आणि विकास कामांची छायाचित्रे (मोठा फोटो पाहण्यासाठी फोटोवर क्लिक करा):
             </p>
             <p style="font-size: 0.9rem; color: #475569; margin-bottom: 14px;" class="lang-en hidden">
-                Photographs of Gram Sabhas, cleanliness drives, tree plantation, and development works held under Gram Panchayat Dhawari Bk.:
+                Photographs of Gram Sabhas, water supply & cleanliness drives, tree plantation, and development works held under Gram Panchayat Dhawari Bk. (Click any photo to view full size):
             </p>
             <div class="gallery-grid">
                 <div class="gallery-card">
@@ -808,10 +892,10 @@
                     </div>
                 </div>
                 <div class="gallery-card">
-                    <img src="panipurvtha vihir.jpeg" alt="स्वच्छता अभियान धावरी बु.">
+                    <img src="panipurvtha vihir.jpeg" alt="पाणीपुरवठा विहीर व स्वच्छता धावरी बु.">
                     <div class="gallery-body">
-                        <h4>स्वच्छता व समृद्ध पंचायतराज मोहीम</h4>
-                        <p>गाव स्वच्छता, कचरा व्यवस्थापन व लोकसहभाग उपक्रम.</p>
+                        <h4>पाणीपुरवठा विहीर व स्वच्छता मोहीम</h4>
+                        <p>जलस्रोत जतन, गाव स्वच्छता व लोकसहभाग उपक्रम.</p>
                     </div>
                 </div>
                 <div class="gallery-card">
@@ -890,12 +974,12 @@
                     <ul>
                         <li>
                             <strong>मा. सरपंच / प्रशासक:</strong> श्री बालाजी शेषराव सूर्यवंशी<br>
-                            <img src="prashask.jpeg" alt="प्रशासक" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
+                            <img src="prashask.jpeg" alt="प्रशासक - श्री बालाजी शेषराव सूर्यवंशी" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
                         </li>
                         <li><strong>मा. उपसरपंच:</strong> [उपसरपंचांचे पूर्ण नाव येथे टाका]</li>
                         <li>
                             <strong>ग्रामपंचायत अधिकारी:</strong> श्री. तुळशीदास विठ्ठलराव वनसागर<br>
-                            <img src="sachiv.jpeg" alt="ग्रामपंचायत अधिकारी" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
+                            <img src="sachiv.jpeg" alt="ग्रामपंचायत अधिकारी - श्री. तुळशीदास विठ्ठलराव वनसागर" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
                         </li>
                         <li><strong>ग्रामपंचायत सदस्य:</strong> सर्व सन्माननीय सदस्य (प्रभाग क्र. १, २ व ३)</li>
                         <li><strong>संगणक परिचालक (VLE):</strong> श्री प्रकाश सुभाष साईनवार</li>
@@ -1068,7 +1152,7 @@
                     <h4>ऑनलाइन घरपट्टी व पाणीपट्टी भरणा</h4>
                     <p style="font-size: 0.85rem; margin: 8px 0;">डिजिटल पेमेंट (7588661462@upi) द्वारे कर भरून पावती कार्यालयातून प्राप्त करावी.</p>
                     <div style="width: 150px; height: 150px; background: #e2e8f0; margin: 10px auto; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
-                        <img src="qrcode.jpeg" alt="क्यू.आर.कोड" style="width:150px; height:150px; object-fit:cover; border-radius:8px;">
+                        <img src="qrcode.jpeg" alt="क्यू.आर.कोड - 7588661462@upi" style="width:150px; height:150px; object-fit:cover; border-radius:8px;">
                     </div>
                 </div>
             </div>
@@ -1199,18 +1283,33 @@
             searchWebsite();
         }
 
+        function getVisibleText(el) {
+            return Array.from(el.querySelectorAll('*'))
+                .filter(node => {
+                    if (node.children.length > 0) return false;
+                    const style = window.getComputedStyle(node);
+                    return style.display !== 'none' && style.visibility !== 'hidden';
+                })
+                .map(node => node.textContent)
+                .join(' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        }
+
         function searchWebsite() {
             const inputEl = document.getElementById('searchInput');
             const statusEl = document.getElementById('searchStatus');
             if (!inputEl) return;
 
             const query = inputEl.value.trim().toLowerCase();
-            const searchableBlocks = document.querySelectorAll('.container .card, .container table, .stat-card, .gallery-card');
+            const itemSelectors = '.stat-card, .gallery-card, #projectsTable tbody tr, .card li, .progress-item';
+            const items = document.querySelectorAll(itemSelectors);
+            const cards = document.querySelectorAll('.container .card, #projectsTable');
 
             if (!query) {
-                searchableBlocks.forEach(block => {
-                    block.style.display = '';
-                });
+                items.forEach(item => item.classList.remove('search-hidden'));
+                cards.forEach(card => card.classList.remove('search-hidden'));
                 if (statusEl) {
                     statusEl.textContent = '';
                     statusEl.style.display = 'none';
@@ -1218,36 +1317,104 @@
                 return;
             }
 
-            let matchCount = 0;
-
-            searchableBlocks.forEach(block => {
-                const visibleText = Array.from(block.querySelectorAll('*'))
-                    .filter(el => {
-                        if (el.children.length > 0) return false;
-                        const style = window.getComputedStyle(el);
-                        return style.display !== 'none' && style.visibility !== 'hidden';
-                    })
-                    .map(el => el.textContent)
-                    .join(' ')
-                    .toLowerCase();
-
-                const textToCheck = (visibleText || block.textContent || '').toLowerCase();
-
-                if (textToCheck.includes(query)) {
-                    block.style.display = '';
-                    matchCount++;
+            // आधी सर्व items तपासा
+            items.forEach(item => {
+                const text = getVisibleText(item) || (item.textContent || '').toLowerCase();
+                if (text.includes(query)) {
+                    item.classList.remove('search-hidden');
                 } else {
-                    block.style.display = 'none';
+                    item.classList.add('search-hidden');
+                }
+            });
+
+            // त्यानंतर प्रत्येक card किंवा table मध्ये काही जुळले आहे का ते तपासा
+            let matchedCardsCount = 0;
+
+            cards.forEach(card => {
+                const cardText = getVisibleText(card) || (card.textContent || '').toLowerCase();
+                const hasMatchingChildItem = Array.from(card.querySelectorAll(itemSelectors))
+                    .some(child => !child.classList.contains('search-hidden'));
+
+                if (hasMatchingChildItem || cardText.includes(query)) {
+                    card.classList.remove('search-hidden');
+                    matchedCardsCount++;
+                    // जर card चा मजकूर थेट जुळला असेल तर त्यातील items लपवू नका
+                    if (cardText.includes(query) && !hasMatchingChildItem) {
+                        card.querySelectorAll(itemSelectors).forEach(child => child.classList.remove('search-hidden'));
+                    }
+                } else {
+                    card.classList.add('search-hidden');
                 }
             });
 
             if (statusEl) {
                 statusEl.style.display = 'block';
-                statusEl.textContent = matchCount > 0
-                    ? `"${inputEl.value.trim()}" साठी ${matchCount} विभाग/घटक जुळले.`
+                statusEl.textContent = matchedCardsCount > 0
+                    ? `"${inputEl.value.trim()}" साठी ${matchedCardsCount} विभागात माहिती सापडली.`
                     : `"${inputEl.value.trim()}" साठी कोणतीही माहिती आढळली नाही.`;
             }
         }
+
+        function clearSearch() {
+            const inputEl = document.getElementById('searchInput');
+            if (inputEl) {
+                inputEl.value = '';
+                searchWebsite();
+                inputEl.focus();
+            }
+        }
+
+        // Photo Lightbox open/close
+        function openLightbox(imgEl) {
+            const modal = document.getElementById('photoLightbox');
+            const modalImg = document.getElementById('lightboxImg');
+            const modalCaption = document.getElementById('lightboxCaption');
+            if (!modal || !modalImg || !imgEl) return;
+
+            modalImg.src = imgEl.getAttribute('src');
+            modalImg.alt = imgEl.getAttribute('alt') || 'फोटो';
+
+            const galleryCard = imgEl.closest('.gallery-card');
+            if (galleryCard) {
+                const h4 = galleryCard.querySelector('h4');
+                const p = galleryCard.querySelector('p');
+                modalCaption.textContent = (h4 ? h4.textContent : '') + (p ? ' — ' + p.textContent : '');
+            } else {
+                modalCaption.textContent = imgEl.getAttribute('alt') || '';
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeLightbox(event) {
+            const modal = document.getElementById('photoLightbox');
+            const closeBtn = document.querySelector('.lightbox-close');
+            if (!modal) return;
+
+            if (event.target === modal || event.target === closeBtn) {
+                modal.classList.remove('open');
+                document.getElementById('lightboxImg').src = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('img').forEach(img => {
+                if (img.id === 'lightboxImg') return;
+                img.addEventListener('click', function () {
+                    openLightbox(this);
+                });
+            });
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('photoLightbox');
+                if (modal && modal.classList.contains('open')) {
+                    modal.classList.remove('open');
+                    document.getElementById('lightboxImg').src = '';
+                }
+            }
+        });
     </script>
 </body>
 </html>
