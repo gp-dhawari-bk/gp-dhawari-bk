@@ -564,7 +564,58 @@
             background-color: #f8fafc;
         }
 
-        /* RTI 4(1)(b) Section Styling */
+        /* RTI 4(1)(b) Dropdown Styling */
+        details.rti-dropdown {
+            width: 100%;
+        }
+
+        summary.rti-summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 4px 0;
+            user-select: none;
+        }
+
+        summary.rti-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .rti-summary-sub {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .rti-toggle-pill {
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+
+        details.rti-dropdown[open] .rti-toggle-pill {
+            background-color: var(--secondary);
+        }
+
+        .rti-dropdown-body {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
         .rti-meta-bar {
             background: #f8fafc;
             border: 1px solid var(--border);
@@ -923,7 +974,7 @@
             <li><a href="#schemes" class="lang-mr">योजना व लाभार्थी</a><a href="#schemes" class="lang-en hidden">Schemes</a></li>
             <li><a href="#notices" class="lang-mr">ग्रामसभा व सूचना</a><a href="#notices" class="lang-en hidden">Notices</a></li>
             <li><a href="#finance" class="lang-mr">अर्थसंकल्प व पारदर्शकता</a><a href="#finance" class="lang-en hidden">Budget & Finance</a></li>
-            <li><a href="#rti-4-1-b" class="lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="lang-en hidden">RTI 4(1)(b)</a></li>
+            <li><a href="#rti-4-1-b" class="rti-trigger lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="rti-trigger lang-en hidden">RTI 4(1)(b)</a></li>
             <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-en hidden">Citizen Services</a></li>
             <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-en hidden">Environment & Agri</a></li>
             <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-en hidden">Grievance & Contact</a></li>
@@ -1227,7 +1278,7 @@
                     <li>📄 <a href="birth-death-form.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
                     <li>📄 <a href="residence-noc-form.pdf" target="_blank" download="residence-noc-form.pdf">रहिवासी व ना-हरकत प्रमाणपत्र (NOC) अर्ज नमुना (PDF)</a></li>
                     <li>📄 <a href="rti-form.pdf" target="_blank" download="rti-form.pdf">माहितीचा अधिकार (RTI) अर्ज नमुना (PDF)</a></li>
-                    <li>📄 <a href="#rti-4-1-b">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता</a></li>
+                    <li>📄 <a href="#rti-4-1-b" class="rti-trigger">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता (क्लिक करून पहा)</a></li>
                 </ul>
             </section>
         </div>
@@ -1262,125 +1313,405 @@
             </section>
         </div>
 
-        <!-- RTI Section 4(1)(b) - 17 Points -->
+        <!-- RTI Section 4(1)(b) - 17 Points (Dropdown) -->
         <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
-            <h3 class="lang-mr">७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे)</h3>
-            <h3 class="lang-en hidden">7A. Right to Information Act, 2005 — Section 4(1)(b) (Points 1 to 17)</h3>
+            <details id="rtiDetails" class="rti-dropdown">
+                <summary class="rti-summary" onclick="updateRtiToggleLabel()">
+                    <div>
+                        <span class="lang-mr">७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे)</span>
+                        <span class="lang-en hidden">7A. Right to Information Act, 2005 — Section 4(1)(b) (Points 1 to 17)</span>
+                        <span class="rti-summary-sub lang-mr">सविस्तर १ ते १७ मुद्दे पाहण्यासाठी येथे क्लिक करा</span>
+                        <span class="rti-summary-sub lang-en hidden">Click here to view details of Points 1 to 17</span>
+                    </div>
+                    <span class="rti-toggle-pill" id="rtiTogglePill">▼ पहा / Open</span>
+                </summary>
 
-            <div class="rti-meta-bar">
-                <div>
-                    <strong>ग्रामपंचायत कार्यालय:</strong> धावरी बु., ता. भोकर, जि. नांदेड &nbsp;|&nbsp;
-                    <strong>अद्ययावत दिनांक:</strong> ०६ डिसेंबर २०२६ &nbsp;|&nbsp;
-                    <strong>वेबसाइट:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a>
+                <div class="rti-dropdown-body">
+                    <div class="rti-meta-bar">
+                        <div class="lang-mr">
+                            <strong>ग्रामपंचायत कार्यालय:</strong> धावरी बु., ता. भोकर, जि. नांदेड &nbsp;|&nbsp;
+                            <strong>अद्ययावत दिनांक:</strong> ०६ डिसेंबर २०२६ &nbsp;|&nbsp;
+                            <strong>वेबसाइट:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a>
+                        </div>
+                        <div class="lang-en hidden">
+                            <strong>Gram Panchayat Office:</strong> Dhawari Bk., Tal. Bhokar, Dist. Nanded &nbsp;|&nbsp;
+                            <strong>Last Updated:</strong> 06 December 2026 &nbsp;|&nbsp;
+                            <strong>Website:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a href="rti-4-1-b.pdf" target="_blank" download="rti-4-1-b.pdf" class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">
+                                <span class="lang-mr">📄 अधिकृत PDF डाउनलोड करा</span>
+                                <span class="lang-en hidden">📄 Download Official PDF</span>
+                            </a>
+                            <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="window.print()">
+                                <span class="lang-mr">🖨️ प्रिंट / PDF सेव्ह</span>
+                                <span class="lang-en hidden">🖨️ Print / Save PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="rtiTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 75px;">
+                                        <span class="lang-mr">अ.क्र.</span>
+                                        <span class="lang-en hidden">Sr. No.</span>
+                                    </th>
+                                    <th style="width: 28%;">
+                                        <span class="lang-mr">कलम ४(१)(ख) अंतर्गत विषय</span>
+                                        <span class="lang-en hidden">Section 4(1)(b) Subject</span>
+                                    </th>
+                                    <th>
+                                        <span class="lang-mr">ग्रामपंचायत धावरी बु. चा तपशील</span>
+                                        <span class="lang-en hidden">Gram Panchayat Dhawari Bk. Details</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>१ / 1</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">संस्थेचा तपशील, कार्ये व कर्तव्ये</strong>
+                                        <strong class="lang-en hidden">Particulars of Organisation, Functions & Duties</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • <strong>संस्थेचे नाव:</strong> ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड<br>
+                                            • <strong>स्थापना व कायदा:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ अंतर्गत स्थापित स्थानिक स्वराज्य संस्था.<br>
+                                            • <strong>मुख्य कार्ये:</strong> धावरी बु. गावाचा सर्वांगीण विकास, पाणीपुरवठा, स्वच्छता व दिवाबत्ती व्यवस्था, जन्म-मृत्यू व विवाह नोंदणी, मालमत्ता कर आकारणी व वसुली, तसेच केंद्र व राज्य शासनाच्या विविध विकास योजनांची अंमलबजावणी करणे.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • <strong>Organisation Name:</strong> Gram Panchayat Office Dhawari Bk., Tal. Bhokar, Dist. Nanded<br>
+                                            • <strong>Establishment & Act:</strong> Local self-government body established under the Maharashtra Village Panchayats Act, 1959.<br>
+                                            • <strong>Key Functions:</strong> Overall development of Dhawari Bk., water supply, sanitation and street lighting, birth, death and marriage registration, property tax assessment and collection, and implementation of Central and State welfare schemes.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>२ / 2</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong>
+                                        <strong class="lang-en hidden">Powers & Duties of Officers and Employees</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • <strong>प्रशासक:</strong> ग्रामपंचायतीचे प्रशासकीय, धोरणात्मक व सभेचे अधिकार व जबाबदाऱ्या.<br>
+                                            • <strong>ग्रामपंचायत अधिकारी (ग्रामसेवक):</strong> कार्यालयाचे प्रशासकीय प्रमुख, सर्व अभिलेख व दप्तरे अद्ययावत ठेवणे, ठरावांची अंमलबजावणी करणे, आर्थिक व्यवहार व लेखापरीक्षण सांभाळणे.<br>
+                                            • <strong>संगणक परिचालक व इतर कर्मचारी:</strong> ऑनलाइन कामकाज, संगणकीय नोंदी, eGramSwaraj / आपले सरकार पोर्टल कामकाज व नेमून दिलेली दैनंदिन कार्यालयीन व क्षेत्रीय कामे पार पाडणे.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • <strong>Administrator (Prashasak):</strong> Administrative, policy, and meeting powers and responsibilities of the Gram Panchayat.<br>
+                                            • <strong>Gram Panchayat Officer (Gram Sevak):</strong> Administrative head of the office, maintaining records and registers, executing resolutions, managing financial transactions and audit.<br>
+                                            • <strong>Computer Operator & Other Staff:</strong> Online operations, digital records, eGramSwaraj / Aaple Sarkar portal tasks, and assigned daily office and field duties.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>३ / 3</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">निर्णय प्रक्रियेत अनुसरण्यात येणारी कार्यपद्धती</strong>
+                                        <strong class="lang-en hidden">Procedure Followed in Decision-Making Process</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • गावातील विकासकामे व धोरणात्मक निर्णय <strong>ग्रामसभा</strong> आणि विहित कार्यपद्धतीनुसार घेतले जातात.<br>
+                                            • प्राप्त अर्जांची छाननी ग्रामपंचायत अधिकाऱ्यांमार्फत होऊन प्रशासक व वरिष्ठ स्तरावरील मान्यतेनुसार कार्यवाही होते; घेतलेले निर्णय नोंदवहीत नोंदवले जातात.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • Village development works and policy decisions are taken through the <strong>Gram Sabha</strong> and prescribed procedures.<br>
+                                            • Applications are scrutinized by Gram Panchayat officials and processed with approval from the Administrator and higher authorities; decisions are recorded in official registers.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>४ / 4</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">कार्ये पार पाडण्यासाठी निश्चित केलेली मानके (Norms)</strong>
+                                        <strong class="lang-en hidden">Norms Set for Discharge of Functions</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५ नुसार विविध दाखल्यांसाठी ठरवून दिलेली कालमर्यादा:<br>
+                                            • <strong>जन्म / मृत्यू / विवाह नोंद दाखला:</strong> [उदा. ३ ते ७ कार्यदिवस]<br>
+                                            • <strong>नमुना नंबर ८ चा उतारा / थकबाकी नसल्याचा दाखला:</strong> [उदा. ३ ते ७ कार्यदिवस]<br>
+                                            • <strong>बांधकाम परवाना / ना-हरकत प्रमाणपत्र (NOC):</strong> [उदा. १५ ते ३० कार्यदिवस]<br>
+                                            • <strong>तक्रार निवारण:</strong> तक्रार प्राप्त झाल्यापासून ७ ते १५ दिवसांत कार्यवाही.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            Timelines prescribed under the Maharashtra Right to Public Services Act, 2015:<br>
+                                            • <strong>Birth / Death / Marriage Certificate:</strong> [e.g., 3 to 7 working days]<br>
+                                            • <strong>Namuna No. 8 Extract / No-Dues Certificate:</strong> [e.g., 3 to 7 working days]<br>
+                                            • <strong>Building Permission / NOC:</strong> [e.g., 15 to 30 working days]<br>
+                                            • <strong>Grievance Redressal:</strong> Action within 7 to 15 days of receipt.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>५ / 5</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">नियम, विनियम, सूचना व अभिलेख</strong>
+                                        <strong class="lang-en hidden">Rules, Regulations, Instructions & Records</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ व त्याखालील नियम.<br>
+                                            • महाराष्ट्र ग्रामपंचायत लेखासंहिता, २०११ (नमुना १ ते ३३).<br>
+                                            • महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५ व माहिती अधिकार अधिनियम, २००५.<br>
+                                            • ग्रामविकास विभागाचे वेळोवेळी निर्गमित होणारे शासन निर्णय (GR) व परिपत्रके.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • Maharashtra Village Panchayats Act, 1959 and rules framed thereunder.<br>
+                                            • Maharashtra Gram Panchayat Accounting Code, 2011 (Forms 1 to 33).<br>
+                                            • Maharashtra Right to Public Services Act, 2015 and RTI Act, 2005.<br>
+                                            • Government Resolutions (GRs) and circulars issued by the Rural Development Department from time to time.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>६ / 6</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">दस्तऐवजांच्या प्रवर्गांचे विवरण</strong>
+                                        <strong class="lang-en hidden">Statement of Categories of Documents</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            कार्यालयात खालील प्रमुख अभिलेख व नोंदवह्या जतन केल्या जातात:<br>
+                                            • ग्रामसभा व सभा इतिवृत्त रजिस्टर (ठराव बुक)<br>
+                                            • मालमत्ता कर आकारणी व मागणी रजिस्टर (नमुना नं. ८ व ९)<br>
+                                            • जन्म, मृत्यू व विवाह नोंदणी रजिस्टर<br>
+                                            • रोकड वही (Cash Book), लेजर व निधी वाटप रजिस्टर<br>
+                                            • आवक-जावक रजिस्टर व मोजमाप पुस्तिका (M.B.)
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            Key records and registers maintained at the office:<br>
+                                            • Gram Sabha and meeting proceedings register (Resolution Book)<br>
+                                            • Property tax assessment and demand registers (Namuna No. 8 & 9)<br>
+                                            • Birth, death, and marriage registration registers<br>
+                                            • Cash Book, ledger, and fund disbursement register<br>
+                                            • Inward-outward register and Measurement Book (M.B.)
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>७ / 7</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">धोरण तयार करताना जनतेचा सहभाग</strong>
+                                        <strong class="lang-en hidden">Arrangements for Consultation with or Representation by Public</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • गावाचा वार्षिक विकास आराखडा (GPDP) तयार करताना <strong>ग्रामसभेमध्ये</strong> धावरी बु. येथील ग्रामस्थांच्या सूचना, गरजा व मते विचारात घेतली जातात.<br>
+                                            • विविध योजनांच्या लाभार्थ्यांची निवड ग्रामसभेच्या मंजुरीने व पारदर्शक पद्धतीने केली जाते.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • Suggestions, needs, and views of Dhawari Bk. residents are gathered in the <strong>Gram Sabha</strong> while preparing the Gram Panchayat Development Plan (GPDP).<br>
+                                            • Scheme beneficiaries are selected transparently with Gram Sabha approval.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>८ / 8</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">मंडळे, परिषदा व समित्यांची माहिती</strong>
+                                        <strong class="lang-en hidden">Boards, Councils & Committees</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            ग्रामपंचायत धावरी बु. च्या कामकाजासाठी खालील समित्या कार्यरत आहेत:<br>
+                                            • ग्राम पाणीपुरवठा व स्वच्छता समिती<br>
+                                            • शालेय व्यवस्थापन समिती व आरोग्य, पोषण समिती<br>
+                                            • तंटामुक्त गाव समिती व जैवविविधता समिती<br>
+                                            <em>(या समित्यांच्या बैठका नियमानुसार ग्रामस्थ व सदस्यांसाठी खुल्या असतात.)</em>
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            Committees functioning under Gram Panchayat Dhawari Bk.:<br>
+                                            • Village Water Supply and Sanitation Committee<br>
+                                            • School Management Committee and Health & Nutrition Committee<br>
+                                            • Tanta Mukta Gaon Committee and Biodiversity Committee<br>
+                                            <em>(Meetings are open to members and villagers as per rules.)</em>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>९ / 9</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">अधिकारी व कर्मचाऱ्यांची निर्देशिका (Directory)</strong>
+                                        <strong class="lang-en hidden">Directory of Officers and Employees</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • <strong>प्रशासक:</strong> श्री बालाजी शेषराव सूर्यवंशी — मोबाईल: ९४२२८७४०३४<br>
+                                            • <strong>ग्रामपंचायत अधिकारी:</strong> श्री तुळशीदास विठ्ठलराव वनसागर — मोबाईल: ७३८५९४८१४२<br>
+                                            • <strong>संगणक परिचालक:</strong> श्री प्रकाश सुभाष साईनवार — मोबाईल: ७३८५६४६४५६<br>
+                                            • <strong>कार्यालयीन ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • <strong>Administrator:</strong> Shri Balaji Sheshrao Suryawanshi — Mobile: 9422874034<br>
+                                            • <strong>Gram Panchayat Officer:</strong> Shri Tulshidas Vitthalrao Wansagar — Mobile: 7385948142<br>
+                                            • <strong>Computer Operator:</strong> Shri Prakash Subhash Sainwar — Mobile: 7385646456<br>
+                                            • <strong>Office Email:</strong> GPDHAVRIBK@GMAIL.COM
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१० / 10</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">अधिकारी व कर्मचाऱ्यांचे मासिक वेतन</strong>
+                                        <strong class="lang-en hidden">Monthly Remuneration of Officers and Employees</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • <strong>ग्रामपंचायत अधिकारी:</strong> जिल्हा परिषद नांदेड वेतनश्रेणीनुसार [वेतनश्रेणी / भत्ते तपशील].<br>
+                                            • <strong>प्रशासक:</strong> नियमानुसार शासनाच्या विहित तरतुदींनुसार.<br>
+                                            • <strong>संगणक परिचालक व इतर कर्मचारी:</strong> करार / किमान वेतन कायदा व ग्रामपंचायत निधी तरतुदीनुसार मासिक वेतन.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • <strong>Gram Panchayat Officer:</strong> As per Zilla Parishad Nanded pay scale [pay scale / allowances details].<br>
+                                            • <strong>Administrator:</strong> As per applicable government provisions.<br>
+                                            • <strong>Computer Operator & Other Staff:</strong> Monthly remuneration per contract / Minimum Wages Act and Gram Panchayat fund rules.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>११ / 11</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">अर्थसंकल्पीय तरतूद (Budget)</strong>
+                                        <strong class="lang-en hidden">Budget Allocation</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            आर्थिक वर्ष [२०२६-२७] साठी मंजूर निधी व खर्चाचा गोषवारा:<br>
+                                            • <strong>स्वनिधी (कर वसुली व इतर उत्पन्न):</strong> ₹ [रक्कम]<br>
+                                            • <strong>केंद्रीय वित्त आयोग निधी:</strong> ₹ [रक्कम]<br>
+                                            • <strong>राज्य वित्त आयोग व इतर शासकीय अनुदाने:</strong> ₹ [रक्कम]<br>
+                                            <em>(सविस्तर जमा-खर्च पत्रक ग्रामपंचायत सूचना फलकावर व eGramSwaraj पोर्टलवर उपलब्ध आहे.)</em>
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            Summary of approved funds and expenditure for FY [2026-27]:<br>
+                                            • <strong>Own Fund (Tax Collection & Other Receipts):</strong> ₹ [Amount]<br>
+                                            • <strong>Central Finance Commission Grant:</strong> ₹ [Amount]<br>
+                                            • <strong>State Finance Commission & Other Grants:</strong> ₹ [Amount]<br>
+                                            <em>(Detailed receipts and expenditure statement is displayed on the GP notice board and eGramSwaraj portal.)</em>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१२ / 12</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">अर्थसहाय्य (Subsidy) कार्यक्रमांच्या अंमलबजावणीची पद्धत</strong>
+                                        <strong class="lang-en hidden">Manner of Execution of Subsidy Programmes</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • घरकुल योजना, वैयक्तिक शौचालय अनुदान आणि इतर कल्याणकारी योजनांची अंमलबजावणी शासनाच्या निकषांनुसार व ग्रामसभेच्या ठरावाद्वारे केली जाते.<br>
+                                            • पात्र लाभार्थ्यांची यादी ग्रामपंचायत कार्यालयात प्रसिद्ध केली जाते व अनुदान थेट लाभार्थ्यांच्या बँक खात्यात (DBT) जमा होते.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • Housing schemes, individual toilet subsidies, and welfare programmes are implemented per government guidelines and Gram Sabha resolutions.<br>
+                                            • Eligible beneficiary lists are published at the Gram Panchayat office and subsidies are credited via Direct Benefit Transfer (DBT).
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१३ / 13</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">सवलती, परवाने किंवा प्राधिकारपत्रे मिळालेल्यांचा तपशील</strong>
+                                        <strong class="lang-en hidden">Particulars of Recipients of Concessions, Permits or Authorisations</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • ग्रामपंचायतीमार्फत दिलेले बांधकाम परवाने, व्यवसाय ना-हरकत प्रमाणपत्रे (NOC) व नळ जोडणी परवान्यांची नोंद स्वतंत्र रजिस्टरमध्ये ठेवली जाते व मागणीनुसार उपलब्ध करून दिली जाते.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • Building permissions, business No-Objection Certificates (NOCs), and water connection permits issued by the Gram Panchayat are recorded in dedicated registers and made available as per rules.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१४ / 14</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">इलेक्ट्रॉनिक स्वरूपात उपलब्ध असलेली माहिती</strong>
+                                        <strong class="lang-en hidden">Information Available in Electronic Form</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • <strong>ग्रामपंचायत अधिकृत वेबसाइट:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a><br>
+                                            • <strong>ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM<br>
+                                            • <strong>शासकीय पोर्टल्स:</strong> eGramSwaraj, महाऑनलाईन / आपले सरकार सेवा केंद्र, CRS (जन्म-मृत्यू नोंदणी प्रणाली), आणि स्वच्छ भारत मिशन पोर्टलवर माहिती उपलब्ध आहे.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • <strong>Official Gram Panchayat Website:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a><br>
+                                            • <strong>Email:</strong> GPDHAVRIBK@GMAIL.COM<br>
+                                            • <strong>Government Portals:</strong> Information is accessible on eGramSwaraj, Aaple Sarkar / MahaOnline, CRS (Civil Registration System), and Swachh Bharat Mission portals.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१५ / 15</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">माहिती मिळवण्यासाठी नागरिकांना उपलब्ध असलेल्या सुविधा</strong>
+                                        <strong class="lang-en hidden">Facilities Available to Citizens for Obtaining Information</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • ग्रामपंचायत धावरी बु. कार्यालयात नागरिकांसाठी <strong>सूचना फलक (Notice Board)</strong> उपलब्ध आहे.<br>
+                                            • कार्यालयीन कामकाजाच्या दिवशी (सोमवार ते शनिवार, सकाळी १०:०० ते सायंकाळी ५:४५ वाजेपर्यंत) नागरिक कार्यालयात येऊन विहित शुल्क भरून अभिलेखांची पाहणी करू शकतात.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • A <strong>Notice Board</strong> is maintained at the Gram Panchayat Dhawari Bk. office for citizens.<br>
+                                            • Citizens can visit during working hours (Monday to Saturday, 10:00 AM to 5:45 PM) and inspect permitted records on payment of prescribed fees.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१६ / 16</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">जनमाहिती अधिकाऱ्यांची नावे व तपशील</strong>
+                                        <strong class="lang-en hidden">Names & Particulars of Public Information Officers</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • <strong>जनमाहिती अधिकारी (PIO):</strong> श्री तुळशीदास विठ्ठलराव वनसागर, ग्रामपंचायत अधिकारी, ग्रा.पं. धावरी बु., ता. भोकर, जि. नांदेड — मोबाईल: ७३८५९४८१४२<br>
+                                            • <strong>सहाय्यक जनमाहिती अधिकारी (APIO):</strong> श्री प्रकाश सुभाष साईनवार, संगणक परिचालक, ग्रा.पं. धावरी बु. — मोबाईल: ७३८५६४६४५६<br>
+                                            • <strong>प्रथम अपिलीय अधिकारी (First Appellate Authority):</strong> विस्तार अधिकारी (पंचायत), पंचायत समिती भोकर, ता. भोकर, जि. नांदेड.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • <strong>Public Information Officer (PIO):</strong> Shri Tulshidas Vitthalrao Wansagar, Gram Panchayat Officer, GP Dhawari Bk., Tal. Bhokar, Dist. Nanded — Mobile: 7385948142<br>
+                                            • <strong>Assistant PIO (APIO):</strong> Shri Prakash Subhash Sainwar, Computer Operator, GP Dhawari Bk. — Mobile: 7385646456<br>
+                                            • <strong>First Appellate Authority:</strong> Extension Officer (Panchayat), Panchayat Samiti Bhokar, Tal. Bhokar, Dist. Nanded.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१७ / 17</strong></td>
+                                    <td>
+                                        <strong class="lang-mr">विहित केलेली इतर माहिती</strong>
+                                        <strong class="lang-en hidden">Other Prescribed Information</strong>
+                                    </td>
+                                    <td>
+                                        <div class="lang-mr">
+                                            • मागील वर्षाचा वार्षिक प्रशासनिक अहवाल, लेखापरीक्षण अहवाल (Audit Report), ग्रामसभेचे इतिवृत्त आणि शासनाने वेळोवेळी प्रसिद्ध करण्यास सांगितलेली इतर सर्व माहिती कार्यालयात व वेबसाइटवर अद्ययावत ठेवली जाते.
+                                        </div>
+                                        <div class="lang-en hidden">
+                                            • Previous year's annual administrative report, audit report, Gram Sabha proceedings, and other information notified by the government are maintained at the office and updated on the website.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="rti-note">
+                        <span class="lang-mr">
+                            <strong>टीप:</strong> आर्थिक अंदाजपत्रक, सेवांची कालमर्यादा आणि वेतन/समिती तपशील जिथे <code>[...]</code> असे दर्शवले आहेत, तिथे प्रत्यक्ष ग्रामपंचायत दप्तरानुसार अद्ययावत माहिती भरावी तसेच स्वाक्षरी व शिक्का असलेली <code>rti-4-1-b.pdf</code> फाइल रिपॉझिटरीमध्ये अपलोड करावी.
+                        </span>
+                        <span class="lang-en hidden">
+                            <strong>Note:</strong> Fill in actual Gram Panchayat records wherever <code>[...]</code> placeholders appear for budget figures, service timelines, and pay scales, and upload the signed and stamped <code>rti-4-1-b.pdf</code> file to the repository.
+                        </span>
+                    </div>
                 </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <a href="rti-4-1-b.pdf" target="_blank" download="rti-4-1-b.pdf" class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">📄 अधिकृत PDF डाउनलोड करा</a>
-                    <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="window.print()">🖨️ प्रिंट / PDF सेव्ह</button>
-                </div>
-            </div>
-
-            <div class="table-responsive">
-                <table id="rtiTable">
-                    <thead>
-                        <tr>
-                            <th style="width: 75px;">अ.क्र.</th>
-                            <th style="width: 28%;">कलम ४(१)(ख) अंतर्गत विषय</th>
-                            <th>ग्रामपंचायत धावरी बु. चा तपशील</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>१</strong></td>
-                            <td><strong>संस्थेचा तपशील, कार्ये व कर्तव्ये</strong></td>
-                            <td>• <strong>संस्थेचे नाव:</strong> ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड<br>• <strong>स्थापना व कायदा:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ अंतर्गत स्थापित स्थानिक स्वराज्य संस्था.<br>• <strong>मुख्य कार्ये:</strong> धावरी बु. गावाचा सर्वांगीण विकास, पाणीपुरवठा, स्वच्छता व दिवाबत्ती व्यवस्था, जन्म-मृत्यू व विवाह नोंदणी, मालमत्ता कर आकारणी व वसुली, तसेच केंद्र व राज्य शासनाच्या विविध विकास योजनांची अंमलबजावणी करणे.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>२</strong></td>
-                            <td><strong>अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong></td>
-                            <td>• <strong>प्रशासक:</strong> ग्रामपंचायतीचे प्रशासकीय, धोरणात्मक व सभेचे अधिकार व जबाबदाऱ्या.<br>• <strong>ग्रामपंचायत अधिकारी (ग्रामसेवक):</strong> कार्यालयाचे प्रशासकीय प्रमुख, सर्व अभिलेख व दप्तरे अद्ययावत ठेवणे, ठरावांची अंमलबजावणी करणे, आर्थिक व्यवहार व लेखापरीक्षण सांभाळणे.<br>• <strong>संगणक परिचालक व इतर कर्मचारी:</strong> ऑनलाइन कामकाज, संगणकीय नोंदी, eGramSwaraj / आपले सरकार पोर्टल कामकाज व नेमून दिलेली दैनंदिन कार्यालयीन व क्षेत्रीय कामे पार पाडणे.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>३</strong></td>
-                            <td><strong>निर्णय प्रक्रियेत अनुसरण्यात येणारी कार्यपद्धती</strong></td>
-                            <td>• गावातील विकासकामे व धोरणात्मक निर्णय <strong>ग्रामसभा</strong> आणि विहित कार्यपद्धतीनुसार घेतले जातात.<br>• प्राप्त अर्जांची छाननी ग्रामपंचायत अधिकाऱ्यांमार्फत होऊन प्रशासक व वरिष्ठ स्तरावरील मान्यतेनुसार कार्यवाही होते; घेतलेले निर्णय नोंदवहीत नोंदवले जातात.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>४</strong></td>
-                            <td><strong>कार्ये पार पाडण्यासाठी निश्चित केलेली मानके (Norms)</strong></td>
-                            <td>महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५ नुसार विविध दाखल्यांसाठी ठरवून दिलेली कालमर्यादा:<br>• <strong>जन्म / मृत्यू / विवाह नोंद दाखला:</strong> [उदा. ३ ते ७ कार्यदिवस]<br>• <strong>नमुना नंबर ८ चा उतारा / थकबाकी नसल्याचा दाखला:</strong> [उदा. ३ ते ७ कार्यदिवस]<br>• <strong>बांधकाम परवाना / ना-हरकत प्रमाणपत्र (NOC):</strong> [उदा. १५ ते ३० कार्यदिवस]<br>• <strong>तक्रार निवारण:</strong> तक्रार प्राप्त झाल्यापासून ७ ते १५ दिवसांत कार्यवाही.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>५</strong></td>
-                            <td><strong>नियम, विनियम, सूचना व अभिलेख</strong></td>
-                            <td>• महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ व त्याखालील नियम.<br>• महाराष्ट्र ग्रामपंचायत लेखासंहिता, २०११ (नमुना १ ते ३३).<br>• महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५ व माहिती अधिकार अधिनियम, २००५.<br>• ग्रामविकास विभागाचे वेळोवेळी निर्गमित होणारे शासन निर्णय (GR) व परिपत्रके.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>६</strong></td>
-                            <td><strong>दस्तऐवजांच्या प्रवर्गांचे विवरण</strong></td>
-                            <td>कार्यालयात खालील प्रमुख अभिलेख व नोंदवह्या जतन केल्या जातात:<br>• ग्रामसभा व सभा इतिवृत्त रजिस्टर (ठराव बुक)<br>• मालमत्ता कर आकारणी व मागणी रजिस्टर (नमुना नं. ८ व ९)<br>• जन्म, मृत्यू व विवाह नोंदणी रजिस्टर<br>• रोकड वही (Cash Book), लेजर व निधी वाटप रजिस्टर<br>• आवक-जावक रजिस्टर व मोजमाप पुस्तिका (M.B.)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>७</strong></td>
-                            <td><strong>धोरण तयार करताना जनतेचा सहभाग</strong></td>
-                            <td>• गावाचा वार्षिक विकास आराखडा (GPDP) तयार करताना <strong>ग्रामसभेमध्ये</strong> धावरी बु. येथील ग्रामस्थांच्या सूचना, गरजा व मते विचारात घेतली जातात.<br>• विविध योजनांच्या लाभार्थ्यांची निवड ग्रामसभेच्या मंजुरीने व पारदर्शक पद्धतीने केली जाते.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>८</strong></td>
-                            <td><strong>मंडळे, परिषदा व समित्यांची माहिती</strong></td>
-                            <td>ग्रामपंचायत धावरी बु. च्या कामकाजासाठी खालील समित्या कार्यरत आहेत:<br>• ग्राम पाणीपुरवठा व स्वच्छता समिती<br>• शालेय व्यवस्थापन समिती व आरोग्य, पोषण समिती<br>• तंटामुक्त गाव समिती व जैवविविधता समिती<br><em>(या समित्यांच्या बैठका नियमानुसार ग्रामस्थ व सदस्यांसाठी खुल्या असतात.)</em></td>
-                        </tr>
-                        <tr>
-                            <td><strong>९</strong></td>
-                            <td><strong>अधिकारी व कर्मचाऱ्यांची निर्देशिका (Directory)</strong></td>
-                            <td>• <strong>प्रशासक:</strong> श्री बालाजी शेषराव सूर्यवंशी — मोबाईल: ९४२२८७४०३४<br>• <strong>ग्रामपंचायत अधिकारी:</strong> श्री तुळशीदास विठ्ठलराव वनसागर — मोबाईल: ७३८५९४८१४२<br>• <strong>संगणक परिचालक:</strong> श्री प्रकाश सुभाष साईनवार — मोबाईल: ७३८५६४६४५६<br>• <strong>कार्यालयीन ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM</td>
-                        </tr>
-                        <tr>
-                            <td><strong>१०</strong></td>
-                            <td><strong>अधिकारी व कर्मचाऱ्यांचे मासिक वेतन</strong></td>
-                            <td>• <strong>ग्रामपंचायत अधिकारी:</strong> जिल्हा परिषद नांदेड वेतनश्रेणीनुसार [वेतनश्रेणी / भत्ते तपशील].<br>• <strong>प्रशासक:</strong> नियमानुसार शासनाच्या विहित तरतुदींनुसार.<br>• <strong>संगणक परिचालक व इतर कर्मचारी:</strong> करार / किमान वेतन कायदा व ग्रामपंचायत निधी तरतुदीनुसार मासिक वेतन.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>११</strong></td>
-                            <td><strong>अर्थसंकल्पीय तरतूद (Budget)</strong></td>
-                            <td>आर्थिक वर्ष [२०२६-२७] साठी मंजूर निधी व खर्चाचा गोषवारा:<br>• <strong>स्वनिधी (कर वसुली व इतर उत्पन्न):</strong> ₹ [रक्कम]<br>• <strong>केंद्रीय वित्त आयोग निधी:</strong> ₹ [रक्कम]<br>• <strong>राज्य वित्त आयोग व इतर शासकीय अनुदाने:</strong> ₹ [रक्कम]<br><em>(सविस्तर जमा-खर्च पत्रक ग्रामपंचायत सूचना फलकावर व eGramSwaraj पोर्टलवर उपलब्ध आहे.)</em></td>
-                        </tr>
-                        <tr>
-                            <td><strong>१२</strong></td>
-                            <td><strong>अर्थसहाय्य (Subsidy) कार्यक्रमांच्या अंमलबजावणीची पद्धत</strong></td>
-                            <td>• घरकुल योजना, वैयक्तिक शौचालय अनुदान आणि इतर कल्याणकारी योजनांची अंमलबजावणी शासनाच्या निकषांनुसार व ग्रामसभेच्या ठरावाद्वारे केली जाते.<br>• पात्र लाभार्थ्यांची यादी ग्रामपंचायत कार्यालयात प्रसिद्ध केली जाते व अनुदान थेट लाभार्थ्यांच्या बँक खात्यात (DBT) जमा होते.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>१३</strong></td>
-                            <td><strong>सवलती, परवाने किंवा प्राधिकारपत्रे मिळालेल्यांचा तपशील</strong></td>
-                            <td>• ग्रामपंचायतीमार्फत दिलेले बांधकाम परवाने, व्यवसाय ना-हरकत प्रमाणपत्रे (NOC) व नळ जोडणी परवान्यांची नोंद स्वतंत्र रजिस्टरमध्ये ठेवली जाते व मागणीनुसार उपलब्ध करून दिली जाते.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>१४</strong></td>
-                            <td><strong>इलेक्ट्रॉनिक स्वरूपात उपलब्ध असलेली माहिती</strong></td>
-                            <td>• <strong>ग्रामपंचायत अधिकृत वेबसाइट:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a><br>• <strong>ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM<br>• <strong>शासकीय पोर्टल्स:</strong> eGramSwaraj, महाऑनलाईन / आपले सरकार सेवा केंद्र, CRS (जन्म-मृत्यू नोंदणी प्रणाली), आणि स्वच्छ भारत मिशन पोर्टलवर माहिती उपलब्ध आहे.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>१५</strong></td>
-                            <td><strong>माहिती मिळवण्यासाठी नागरिकांना उपलब्ध असलेल्या सुविधा</strong></td>
-                            <td>• ग्रामपंचायत धावरी बु. कार्यालयात नागरिकांसाठी <strong>सूचना फलक (Notice Board)</strong> उपलब्ध आहे.<br>• कार्यालयीन कामकाजाच्या दिवशी (सोमवार ते शनिवार, सकाळी १०:०० ते सायंकाळी ५:४५ वाजेपर्यंत) नागरिक कार्यालयात येऊन विहित शुल्क भरून अभिलेखांची पाहणी करू शकतात.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>१६</strong></td>
-                            <td><strong>जनमाहिती अधिकाऱ्यांची नावे व तपशील</strong></td>
-                            <td>• <strong>जनमाहिती अधिकारी (PIO):</strong> श्री तुळशीदास विठ्ठलराव वनसागर, ग्रामपंचायत अधिकारी, ग्रा.पं. धावरी बु., ता. भोकर, जि. नांदेड — मोबाईल: ७३८५९४८१४२<br>• <strong>सहाय्यक जनमाहिती अधिकारी (APIO):</strong> श्री प्रकाश सुभाष साईनवार, संगणक परिचालक, ग्रा.पं. धावरी बु. — मोबाईल: ७३८५६४६४५६<br>• <strong>प्रथम अपिलीय अधिकारी (First Appellate Authority):</strong> विस्तार अधिकारी (पंचायत), पंचायत समिती भोकर, ता. भोकर, जि. नांदेड.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>१७</strong></td>
-                            <td><strong>विहित केलेली इतर माहिती</strong></td>
-                            <td>• मागील वर्षाचा वार्षिक प्रशासनिक अहवाल, लेखापरीक्षण अहवाल (Audit Report), ग्रामसभेचे इतिवृत्त आणि शासनाने वेळोवेळी प्रसिद्ध करण्यास सांगितलेली इतर सर्व माहिती कार्यालयात व वेबसाइटवर अद्ययावत ठेवली जाते.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="rti-note">
-                <strong>टीप:</strong> आर्थिक अंदाजपत्रक, सेवांची कालमर्यादा आणि वेतन/समिती तपशील जिथे <code>[...]</code> असे दर्शवले आहेत, तिथे प्रत्यक्ष ग्रामपंचायत दप्तरानुसार अद्ययावत माहिती भरावी तसेच स्वाक्षरी व शिक्का असलेली <code>rti-4-1-b.pdf</code> फाइल रिपॉझिटरीमध्ये अपलोड करावी.
-            </div>
+            </details>
         </section>
 
         <!-- Citizen Services & Online Payment -->
@@ -1530,7 +1861,7 @@
                     <li><a href="#gallery">• उपक्रम व सभा फोटो</a></li>
                     <li><a href="#dashboard">• प्रगती डॅशबोर्ड</a></li>
                     <li><a href="#projects">• प्रमुख विकास कामे</a></li>
-                    <li><a href="#rti-4-1-b">• माहितीचा अधिकार कलम ४(१)(ख)</a></li>
+                    <li><a href="#rti-4-1-b" class="rti-trigger">• माहितीचा अधिकार कलम ४(१)(ख)</a></li>
                 </ul>
             </div>
             <div>
@@ -1562,6 +1893,32 @@
         let currentLang = 'mr';
         const GRIEVANCE_EMAIL = 'gpdhavribk@gmail.com';
         let lastReceiptData = null;
+
+        function updateRtiToggleLabel() {
+            const detailsEl = document.getElementById('rtiDetails');
+            const pillEl = document.getElementById('rtiTogglePill');
+            if (!detailsEl || !pillEl) return;
+
+            setTimeout(() => {
+                if (detailsEl.open) {
+                    pillEl.textContent = currentLang === 'mr' ? '▲ बंद करा / Close' : '▲ Close';
+                } else {
+                    pillEl.textContent = currentLang === 'mr' ? '▼ पहा / Open' : '▼ Open';
+                }
+            }, 0);
+        }
+
+        function openRtiDropdownAndScroll() {
+            const detailsEl = document.getElementById('rtiDetails');
+            const sectionEl = document.getElementById('rti-4-1-b');
+            if (detailsEl && !detailsEl.open) {
+                detailsEl.open = true;
+                updateRtiToggleLabel();
+            }
+            if (sectionEl) {
+                sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
 
         function generateTokenId() {
             const now = new Date();
@@ -1705,6 +2062,7 @@
                 currentLang = 'mr';
             }
 
+            updateRtiToggleLabel();
             searchWebsite();
         }
 
@@ -1826,6 +2184,15 @@
                 return;
             }
 
+            const detailsEl = document.getElementById('rtiDetails');
+            if (detailsEl && !detailsEl.open) {
+                const rtiText = (detailsEl.textContent || '').toLowerCase();
+                if (rtiText.includes(query)) {
+                    detailsEl.open = true;
+                    updateRtiToggleLabel();
+                }
+            }
+
             items.forEach(item => {
                 const text = getVisibleText(item) || (item.textContent || '').toLowerCase();
                 if (text.includes(query)) {
@@ -1912,6 +2279,13 @@
                 if (img.id === 'lightboxImg') return;
                 img.addEventListener('click', function () {
                     openLightbox(this);
+                });
+            });
+
+            document.querySelectorAll('a.rti-trigger').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openRtiDropdownAndScroll();
                 });
             });
         });
