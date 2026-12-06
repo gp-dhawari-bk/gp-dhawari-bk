@@ -785,6 +785,20 @@
             body.printing-token .token-actions {
                 display: none !important;
             }
+
+            body.printing-rti * {
+                visibility: hidden;
+            }
+            body.printing-rti #rti-4-1-b,
+            body.printing-rti #rti-4-1-b * {
+                visibility: visible;
+            }
+            body.printing-rti #rti-4-1-b {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                border: none;
+            }
         }
 
         /* Lightbox Modal for Photos */
@@ -1170,8 +1184,9 @@
                             <strong>ग्रामपंचायत अधिकारी:</strong> श्री. तुळशीदास विठ्ठलराव वनसागर (मो. ७३८५९४८१४२)<br>
                             <img src="sachiv.jpeg" alt="ग्रामपंचायत अधिकारी - श्री. तुळशीदास विठ्ठलराव वनसागर" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
                         </li>
-                        <li><strong>संगणक परिचालक (VLE):</strong> श्री प्रकाश सुभाष साईनवार (मो. ७३८५६४६४५६)</li>
-                          <img src="OPERATOR.jpeg" alt="संगणक परिचालक - श्री प्रकाश सुभाष साईनवार" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
+                        <li>
+                            <strong>संगणक परिचालक (VLE):</strong> श्री प्रकाश सुभाष साईनवार (मो. ७३८५६४६४५६)<br>
+                            <img src="OPERATOR.jpeg" alt="संगणक परिचालक - श्री प्रकाश सुभाष साईनवार" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
                         </li>
                         <li><strong>ग्रामपंचायत सदस्य:</strong> सर्व सन्माननीय सदस्य (प्रभाग क्र. १, २ व ३)</li>
                         <li><strong>वरिष्ठ कार्यालय:</strong> गटविकास अधिकारी, पंचायत समिती भोकर / मुख्य कार्यकारी अधिकारी, जि.प. नांदेड.</li>
@@ -1199,47 +1214,49 @@
                 <span class="lang-mr">३. प्रमुख विकास कामे व उपक्रम</span>
                 <span class="lang-en hidden">3. Key Projects & Initiatives</span>
             </h2>
-            <table id="projectsTable">
-                <thead>
-                    <tr>
-                        <th>अ.क्र.</th>
-                        <th>कामाचे नाव</th>
-                        <th>योजना / निधी</th>
-                        <th>वर्ष</th>
-                        <th>स्थिती</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>१</td>
-                        <td>अंतर्गत सिमेंट काँक्रीट (CC) रस्ता, पाणी पुरवठा विषयक कामे, शाळा व अंगणवाडी साठीची कामे तसेच भूमिगत गटार बांधकाम</td>
-                        <td>१५ वा वित्त आयोग / ग्रामनिधी</td>
-                        <td>२०२०-२०२१ ते २०२५-२६</td>
-                        <td><span class="badge badge-done">पूर्ण</span></td>
-                    </tr>
-                    <tr>
-                        <td>२</td>
-                        <td>जलजीवन मिशन अंतर्गत नळ पाणीपुरवठा व टाकी दुरुस्ती</td>
-                        <td>जलजीवन मिशन</td>
-                        <td>२०२१-२२</td>
-                        <td><span class="badge badge-done">मंजूर</span></td>
-                    </tr>
-                    <tr>
-                        <td>३</td>
-                        <td>गावातील मुख्य चौकात सौर हायमास्ट व LED पथदिवे बसविणे</td>
-                        <td>१६ वा वित्त आयोग</td>
-                        <td>२०२६-२७</td>
-                        <td><span class="badge badge-ongoing">प्रस्तावित</span></td>
-                    </tr>
-                    <tr>
-                        <td>४</td>
-                        <td>जिल्हा परिषद शाळा व अंगणवाडी डिजिटल वर्गखोली व स्वच्छतागृह, गावात CCTV बसवणे</td>
-                        <td>समृद्ध पंचायतराज अभियान</td>
-                        <td>२०२६-२७</td>
-                        <td><span class="badge badge-planned">प्रस्तावित</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table id="projectsTable">
+                    <thead>
+                        <tr>
+                            <th>अ.क्र.</th>
+                            <th>कामाचे नाव</th>
+                            <th>योजना / निधी</th>
+                            <th>वर्ष</th>
+                            <th>स्थिती</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>१</td>
+                            <td>अंतर्गत सिमेंट काँक्रीट (CC) रस्ता, पाणी पुरवठा विषयक कामे, शाळा व अंगणवाडी साठीची कामे तसेच भूमिगत गटार बांधकाम</td>
+                            <td>१५ वा वित्त आयोग / ग्रामनिधी</td>
+                            <td>२०२०-२०२१ ते २०२५-२६</td>
+                            <td><span class="badge badge-done">पूर्ण</span></td>
+                        </tr>
+                        <tr>
+                            <td>२</td>
+                            <td>जलजीवन मिशन अंतर्गत नळ पाणीपुरवठा व टाकी दुरुस्ती</td>
+                            <td>जलजीवन मिशन</td>
+                            <td>२०२१-२२</td>
+                            <td><span class="badge badge-done">मंजूर</span></td>
+                        </tr>
+                        <tr>
+                            <td>३</td>
+                            <td>गावातील मुख्य चौकात सौर हायमास्ट व LED पथदिवे बसविणे</td>
+                            <td>१६ वा वित्त आयोग</td>
+                            <td>२०२६-२७</td>
+                            <td><span class="badge badge-ongoing">प्रस्तावित</span></td>
+                        </tr>
+                        <tr>
+                            <td>४</td>
+                            <td>जिल्हा परिषद शाळा व अंगणवाडी डिजिटल वर्गखोली व स्वच्छतागृह, गावात CCTV बसवणे</td>
+                            <td>समृद्ध पंचायतराज अभियान</td>
+                            <td>२०२६-२७</td>
+                            <td><span class="badge badge-planned">प्रस्तावित</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- Schemes & Notices -->
@@ -1345,7 +1362,7 @@
                                 <span class="lang-mr">📄 अधिकृत PDF डाउनलोड करा</span>
                                 <span class="lang-en hidden">📄 Download Official PDF</span>
                             </a>
-                            <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="window.print()">
+                            <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="printRtiSection()">
                                 <span class="lang-mr">🖨️ प्रिंट / PDF सेव्ह</span>
                                 <span class="lang-en hidden">🖨️ Print / Save PDF</span>
                             </button>
@@ -1920,6 +1937,19 @@
             if (sectionEl) {
                 sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
+        }
+
+        function printRtiSection() {
+            const detailsEl = document.getElementById('rtiDetails');
+            if (detailsEl && !detailsEl.open) {
+                detailsEl.open = true;
+                updateRtiToggleLabel();
+            }
+            document.body.classList.add('printing-rti');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('printing-rti');
+            }, 300);
         }
 
         function generateTokenId() {
