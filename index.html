@@ -612,6 +612,24 @@
             background-color: #1f8a4c;
         }
 
+        /* Agri Links Row */
+        .agri-links-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .agri-link-btn {
+            font-size: 0.82rem;
+            padding: 6px 12px;
+            border-radius: 5px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
         /* Token Receipt / Summary Card */
         .token-receipt {
             margin-top: 16px;
@@ -904,8 +922,8 @@
                     <a href="#gallery" class="btn" style="background-color: #ffffff; color: var(--green-dark); margin-right: 8px;">
                         🖼️ <span class="lang-mr">उपक्रम व सभा फोटो पहा</span><span class="lang-en hidden">View Events & Sabha Photos</span>
                     </a>
-                    <a href="https://www.google.com/search?q=weather+Bhokar+Nanded" target="_blank" class="btn btn-accent">
-                        🌤️ <span class="lang-mr">आजचे हवामान (भोकर / धावरी बु.)</span><span class="lang-en hidden">Live Weather (Bhokar / Dhawari Bk.)</span>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">
+                        🌤️ <span class="lang-mr">आजचे हवामान (IMD / भोकर-नांदेड)</span><span class="lang-en hidden">Live Weather (IMD / Bhokar-Nanded)</span>
                     </a>
                 </div>
             </div>
@@ -1220,7 +1238,7 @@
                         <li>जन्म व मृत्यू दाखला (<a href="birth-death-form.pdf" target="_blank" download="birth-death-form.pdf">अर्ज नमुना PDF</a>)</li>
                         <li>विवाह नोंदणी प्रमाणपत्र</li>
                         <li>रहिवासी दाखला व ना-हरकत प्रमाणपत्र (<a href="residence-noc-form.pdf" target="_blank" download="residence-noc-form.pdf">अर्ज नमुना PDF</a>)</li>
-                        <li>नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)(<a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf">अर्ज नमुना PDF</a>)</li>
+                        <li>नमुना नंबर ८ चा उतारा (मालमत्ता नोंद) (<a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf">अर्ज नमुना PDF</a>)</li>
                         <li>दारिद्र्यरेषेखालील (BPL) दाखला</li>
                         <li>माहितीचा अधिकार (RTI) अर्ज (<a href="rti-form.pdf" target="_blank" download="rti-form.pdf">अर्ज नमुना PDF</a>)</li>
                     </ul>
@@ -1246,13 +1264,22 @@
 
         <!-- Environment & Grievance -->
         <section id="environment" class="card" style="margin-bottom: 35px;">
-            <h3 class="lang-mr">९. पर्यावरण, शाश्वत विकास आणि कृषी</h3>
-            <h3 class="lang-en hidden">9. Environment, Sustainability & Agriculture</h3>
+            <h3 class="lang-mr">९. पर्यावरण, शाश्वत विकास आणि कृषी (हवामान व बाजारभाव)</h3>
+            <h3 class="lang-en hidden">9. Environment, Sustainability & Agriculture (Weather & Market Rates)</h3>
             <ul>
-                <li><strong>ग्रीन स्कोअरबोर्ड:</strong> सन २०२६-२०२७ मध्वाये गावात रस्ता दुतर्फा व सार्वजनिक जागेवर १,२००+ वृक्षांची लागवड व संगोपन करण्याचे नियोजन आहे.</li>
+                <li><strong>ग्रीन स्कोअरबोर्ड:</strong> सन २०२६-२०२७ मध्ये गावात रस्ता दुतर्फा व सार्वजनिक जागेवर १,२००+ वृक्षांची लागवड व संगोपन करण्याचे नियोजन आहे.</li>
                 <li><strong>प्लास्टिक-मुक्त धावरी बु.:</strong> कचरा वर्गीकरण (ओला व सुका कचरा) आणि गांडूळ खत प्रकल्प.</li>
                 <li><strong>जलसंधारण:</strong> पावसाचे पाणी साठवण (Rainwater Harvesting) व जलतारा शोषखड्डे मोहीम.</li>
-                <li><strong>कृषी सल्ला:</strong> कापूस, सोयाबीन, तूर व हळद पिकांसाठी हवामान व बाजारभाव अपडेट्स.</li>
+                <li>
+                    <strong>कृषी सल्ला — कापूस, सोयाबीन, तूर व हळद पिकांसाठी महाराष्ट्रातील बाजारभाव व हवामान अपडेट्स:</strong>
+                    <div class="agri-links-wrap">
+                        <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #0b4f6c;">📊 MSAMB पणन मंडळ (महाराष्ट्र बाजारभाव)</a>
+                        <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #e67e22;">📈 Agmarknet (कापूस, सोयाबीन, तूर, हळद दर)</a>
+                        <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #27ae60;">🌾 eNAM राष्ट्रीय कृषी बाजार (नांदेड / महाराष्ट्र)</a>
+                        <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0284c7;">🌦️ IMD हवामान विभाग (हवामान अंदाज)</a>
+                        <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #15803d;">🌱 कृषी विभाग, महाराष्ट्र शासन</a>
+                    </div>
+                </li>
             </ul>
         </section>
 
