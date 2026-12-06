@@ -392,6 +392,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         /* Quick Stats Grid */
@@ -533,6 +535,11 @@
         }
 
         /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -545,6 +552,7 @@
             padding: 12px 15px;
             border: 1px solid var(--border);
             text-align: left;
+            vertical-align: top;
         }
 
         th {
@@ -554,6 +562,32 @@
 
         tr:nth-child(even) {
             background-color: #f8fafc;
+        }
+
+        /* RTI 4(1)(b) Section Styling */
+        .rti-meta-bar {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rti-note {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 10px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 10px 14px;
+            border-radius: 6px;
         }
 
         /* Badges */
@@ -889,6 +923,7 @@
             <li><a href="#schemes" class="lang-mr">योजना व लाभार्थी</a><a href="#schemes" class="lang-en hidden">Schemes</a></li>
             <li><a href="#notices" class="lang-mr">ग्रामसभा व सूचना</a><a href="#notices" class="lang-en hidden">Notices</a></li>
             <li><a href="#finance" class="lang-mr">अर्थसंकल्प व पारदर्शकता</a><a href="#finance" class="lang-en hidden">Budget & Finance</a></li>
+            <li><a href="#rti-4-1-b" class="lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="lang-en hidden">RTI 4(1)(b)</a></li>
             <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-en hidden">Citizen Services</a></li>
             <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-en hidden">Environment & Agri</a></li>
             <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-en hidden">Grievance & Contact</a></li>
@@ -1069,6 +1104,7 @@
                     <br>
                     <p><strong>कार्यालय वेळ:</strong> सकाळी १०:०० ते सायं. ५:४५ (सोमवार ते शनिवार)</p>
                     <p><strong>पत्ता:</strong> ग्रामपंचायत कार्यालय, धावरी बु., ता. भोकर, जि. नांदेड - ४३१८०१</p>
+                    <p><strong>ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM</p>
                 </div>
 
                 <div class="card">
@@ -1076,16 +1112,15 @@
                     <h3 class="lang-en hidden">Elected Representatives & Officials</h3>
                     <ul>
                         <li>
-                            <strong>मा. सरपंच / प्रशासक:</strong> श्री बालाजी शेषराव सूर्यवंशी<br>
+                            <strong>प्रशासक:</strong> श्री बालाजी शेषराव सूर्यवंशी (मो. ९४२२८७४०३४)<br>
                             <img src="prashask.jpeg" alt="प्रशासक - श्री बालाजी शेषराव सूर्यवंशी" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
                         </li>
-                        <li><strong>मा. उपसरपंच:</strong> [उपसरपंचांचे पूर्ण नाव येथे टाका]</li>
                         <li>
-                            <strong>ग्रामपंचायत अधिकारी:</strong> श्री. तुळशीदास विठ्ठलराव वनसागर<br>
+                            <strong>ग्रामपंचायत अधिकारी:</strong> श्री. तुळशीदास विठ्ठलराव वनसागर (मो. ७३८५९४८१४२)<br>
                             <img src="sachiv.jpeg" alt="ग्रामपंचायत अधिकारी - श्री. तुळशीदास विठ्ठलराव वनसागर" style="width:150px; height:150px; object-fit:cover; border-radius:8px; margin-top:6px;">
                         </li>
+                        <li><strong>संगणक परिचालक (VLE):</strong> श्री प्रकाश सुभाष साईनवार (मो. ७३८५६४६४५६)</li>
                         <li><strong>ग्रामपंचायत सदस्य:</strong> सर्व सन्माननीय सदस्य (प्रभाग क्र. १, २ व ३)</li>
-                        <li><strong>संगणक परिचालक (VLE):</strong> श्री प्रकाश सुभाष साईनवार</li>
                         <li><strong>वरिष्ठ कार्यालय:</strong> गटविकास अधिकारी, पंचायत समिती भोकर / मुख्य कार्यकारी अधिकारी, जि.प. नांदेड.</li>
                     </ul>
                 </div>
@@ -1192,6 +1227,7 @@
                     <li>📄 <a href="birth-death-form.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
                     <li>📄 <a href="residence-noc-form.pdf" target="_blank" download="residence-noc-form.pdf">रहिवासी व ना-हरकत प्रमाणपत्र (NOC) अर्ज नमुना (PDF)</a></li>
                     <li>📄 <a href="rti-form.pdf" target="_blank" download="rti-form.pdf">माहितीचा अधिकार (RTI) अर्ज नमुना (PDF)</a></li>
+                    <li>📄 <a href="#rti-4-1-b">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता</a></li>
                 </ul>
             </section>
         </div>
@@ -1225,6 +1261,127 @@
                 <a href="https://egramswaraj.gov.in/" target="_blank" class="btn" style="margin-top: 10px; font-size: 0.85rem;">eGramSwaraj वर लेखा तपशील पहा</a>
             </section>
         </div>
+
+        <!-- RTI Section 4(1)(b) - 17 Points -->
+        <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे)</h3>
+            <h3 class="lang-en hidden">7A. Right to Information Act, 2005 — Section 4(1)(b) (Points 1 to 17)</h3>
+
+            <div class="rti-meta-bar">
+                <div>
+                    <strong>ग्रामपंचायत कार्यालय:</strong> धावरी बु., ता. भोकर, जि. नांदेड &nbsp;|&nbsp;
+                    <strong>अद्ययावत दिनांक:</strong> ०६ डिसेंबर २०२६ &nbsp;|&nbsp;
+                    <strong>वेबसाइट:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a href="rti-4-1-b.pdf" target="_blank" download="rti-4-1-b.pdf" class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">📄 अधिकृत PDF डाउनलोड करा</a>
+                    <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="window.print()">🖨️ प्रिंट / PDF सेव्ह</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="rtiTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 75px;">अ.क्र.</th>
+                            <th style="width: 28%;">कलम ४(१)(ख) अंतर्गत विषय</th>
+                            <th>ग्रामपंचायत धावरी बु. चा तपशील</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>१</strong></td>
+                            <td><strong>संस्थेचा तपशील, कार्ये व कर्तव्ये</strong></td>
+                            <td>• <strong>संस्थेचे नाव:</strong> ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड<br>• <strong>स्थापना व कायदा:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ अंतर्गत स्थापित स्थानिक स्वराज्य संस्था.<br>• <strong>मुख्य कार्ये:</strong> धावरी बु. गावाचा सर्वांगीण विकास, पाणीपुरवठा, स्वच्छता व दिवाबत्ती व्यवस्था, जन्म-मृत्यू व विवाह नोंदणी, मालमत्ता कर आकारणी व वसुली, तसेच केंद्र व राज्य शासनाच्या विविध विकास योजनांची अंमलबजावणी करणे.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>२</strong></td>
+                            <td><strong>अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong></td>
+                            <td>• <strong>प्रशासक:</strong> ग्रामपंचायतीचे प्रशासकीय, धोरणात्मक व सभेचे अधिकार व जबाबदाऱ्या.<br>• <strong>ग्रामपंचायत अधिकारी (ग्रामसेवक):</strong> कार्यालयाचे प्रशासकीय प्रमुख, सर्व अभिलेख व दप्तरे अद्ययावत ठेवणे, ठरावांची अंमलबजावणी करणे, आर्थिक व्यवहार व लेखापरीक्षण सांभाळणे.<br>• <strong>संगणक परिचालक व इतर कर्मचारी:</strong> ऑनलाइन कामकाज, संगणकीय नोंदी, eGramSwaraj / आपले सरकार पोर्टल कामकाज व नेमून दिलेली दैनंदिन कार्यालयीन व क्षेत्रीय कामे पार पाडणे.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>३</strong></td>
+                            <td><strong>निर्णय प्रक्रियेत अनुसरण्यात येणारी कार्यपद्धती</strong></td>
+                            <td>• गावातील विकासकामे व धोरणात्मक निर्णय <strong>ग्रामसभा</strong> आणि विहित कार्यपद्धतीनुसार घेतले जातात.<br>• प्राप्त अर्जांची छाननी ग्रामपंचायत अधिकाऱ्यांमार्फत होऊन प्रशासक व वरिष्ठ स्तरावरील मान्यतेनुसार कार्यवाही होते; घेतलेले निर्णय नोंदवहीत नोंदवले जातात.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>४</strong></td>
+                            <td><strong>कार्ये पार पाडण्यासाठी निश्चित केलेली मानके (Norms)</strong></td>
+                            <td>महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५ नुसार विविध दाखल्यांसाठी ठरवून दिलेली कालमर्यादा:<br>• <strong>जन्म / मृत्यू / विवाह नोंद दाखला:</strong> [उदा. ३ ते ७ कार्यदिवस]<br>• <strong>नमुना नंबर ८ चा उतारा / थकबाकी नसल्याचा दाखला:</strong> [उदा. ३ ते ७ कार्यदिवस]<br>• <strong>बांधकाम परवाना / ना-हरकत प्रमाणपत्र (NOC):</strong> [उदा. १५ ते ३० कार्यदिवस]<br>• <strong>तक्रार निवारण:</strong> तक्रार प्राप्त झाल्यापासून ७ ते १५ दिवसांत कार्यवाही.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>५</strong></td>
+                            <td><strong>नियम, विनियम, सूचना व अभिलेख</strong></td>
+                            <td>• महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ व त्याखालील नियम.<br>• महाराष्ट्र ग्रामपंचायत लेखासंहिता, २०११ (नमुना १ ते ३३).<br>• महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५ व माहिती अधिकार अधिनियम, २००५.<br>• ग्रामविकास विभागाचे वेळोवेळी निर्गमित होणारे शासन निर्णय (GR) व परिपत्रके.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>६</strong></td>
+                            <td><strong>दस्तऐवजांच्या प्रवर्गांचे विवरण</strong></td>
+                            <td>कार्यालयात खालील प्रमुख अभिलेख व नोंदवह्या जतन केल्या जातात:<br>• ग्रामसभा व सभा इतिवृत्त रजिस्टर (ठराव बुक)<br>• मालमत्ता कर आकारणी व मागणी रजिस्टर (नमुना नं. ८ व ९)<br>• जन्म, मृत्यू व विवाह नोंदणी रजिस्टर<br>• रोकड वही (Cash Book), लेजर व निधी वाटप रजिस्टर<br>• आवक-जावक रजिस्टर व मोजमाप पुस्तिका (M.B.)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>७</strong></td>
+                            <td><strong>धोरण तयार करताना जनतेचा सहभाग</strong></td>
+                            <td>• गावाचा वार्षिक विकास आराखडा (GPDP) तयार करताना <strong>ग्रामसभेमध्ये</strong> धावरी बु. येथील ग्रामस्थांच्या सूचना, गरजा व मते विचारात घेतली जातात.<br>• विविध योजनांच्या लाभार्थ्यांची निवड ग्रामसभेच्या मंजुरीने व पारदर्शक पद्धतीने केली जाते.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>८</strong></td>
+                            <td><strong>मंडळे, परिषदा व समित्यांची माहिती</strong></td>
+                            <td>ग्रामपंचायत धावरी बु. च्या कामकाजासाठी खालील समित्या कार्यरत आहेत:<br>• ग्राम पाणीपुरवठा व स्वच्छता समिती<br>• शालेय व्यवस्थापन समिती व आरोग्य, पोषण समिती<br>• तंटामुक्त गाव समिती व जैवविविधता समिती<br><em>(या समित्यांच्या बैठका नियमानुसार ग्रामस्थ व सदस्यांसाठी खुल्या असतात.)</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>९</strong></td>
+                            <td><strong>अधिकारी व कर्मचाऱ्यांची निर्देशिका (Directory)</strong></td>
+                            <td>• <strong>प्रशासक:</strong> श्री बालाजी शेषराव सूर्यवंशी — मोबाईल: ९४२२८७४०३४<br>• <strong>ग्रामपंचायत अधिकारी:</strong> श्री तुळशीदास विठ्ठलराव वनसागर — मोबाईल: ७३८५९४८१४२<br>• <strong>संगणक परिचालक:</strong> श्री प्रकाश सुभाष साईनवार — मोबाईल: ७३८५६४६४५६<br>• <strong>कार्यालयीन ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM</td>
+                        </tr>
+                        <tr>
+                            <td><strong>१०</strong></td>
+                            <td><strong>अधिकारी व कर्मचाऱ्यांचे मासिक वेतन</strong></td>
+                            <td>• <strong>ग्रामपंचायत अधिकारी:</strong> जिल्हा परिषद नांदेड वेतनश्रेणीनुसार [वेतनश्रेणी / भत्ते तपशील].<br>• <strong>प्रशासक:</strong> नियमानुसार शासनाच्या विहित तरतुदींनुसार.<br>• <strong>संगणक परिचालक व इतर कर्मचारी:</strong> करार / किमान वेतन कायदा व ग्रामपंचायत निधी तरतुदीनुसार मासिक वेतन.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>११</strong></td>
+                            <td><strong>अर्थसंकल्पीय तरतूद (Budget)</strong></td>
+                            <td>आर्थिक वर्ष [२०२६-२७] साठी मंजूर निधी व खर्चाचा गोषवारा:<br>• <strong>स्वनिधी (कर वसुली व इतर उत्पन्न):</strong> ₹ [रक्कम]<br>• <strong>केंद्रीय वित्त आयोग निधी:</strong> ₹ [रक्कम]<br>• <strong>राज्य वित्त आयोग व इतर शासकीय अनुदाने:</strong> ₹ [रक्कम]<br><em>(सविस्तर जमा-खर्च पत्रक ग्रामपंचायत सूचना फलकावर व eGramSwaraj पोर्टलवर उपलब्ध आहे.)</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>१२</strong></td>
+                            <td><strong>अर्थसहाय्य (Subsidy) कार्यक्रमांच्या अंमलबजावणीची पद्धत</strong></td>
+                            <td>• घरकुल योजना, वैयक्तिक शौचालय अनुदान आणि इतर कल्याणकारी योजनांची अंमलबजावणी शासनाच्या निकषांनुसार व ग्रामसभेच्या ठरावाद्वारे केली जाते.<br>• पात्र लाभार्थ्यांची यादी ग्रामपंचायत कार्यालयात प्रसिद्ध केली जाते व अनुदान थेट लाभार्थ्यांच्या बँक खात्यात (DBT) जमा होते.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>१३</strong></td>
+                            <td><strong>सवलती, परवाने किंवा प्राधिकारपत्रे मिळालेल्यांचा तपशील</strong></td>
+                            <td>• ग्रामपंचायतीमार्फत दिलेले बांधकाम परवाने, व्यवसाय ना-हरकत प्रमाणपत्रे (NOC) व नळ जोडणी परवान्यांची नोंद स्वतंत्र रजिस्टरमध्ये ठेवली जाते व मागणीनुसार उपलब्ध करून दिली जाते.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>१४</strong></td>
+                            <td><strong>इलेक्ट्रॉनिक स्वरूपात उपलब्ध असलेली माहिती</strong></td>
+                            <td>• <strong>ग्रामपंचायत अधिकृत वेबसाइट:</strong> <a href="https://gp-dhawari-bk.github.io/gp-dhawari-bk/" target="_blank">https://gp-dhawari-bk.github.io/gp-dhawari-bk/</a><br>• <strong>ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM<br>• <strong>शासकीय पोर्टल्स:</strong> eGramSwaraj, महाऑनलाईन / आपले सरकार सेवा केंद्र, CRS (जन्म-मृत्यू नोंदणी प्रणाली), आणि स्वच्छ भारत मिशन पोर्टलवर माहिती उपलब्ध आहे.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>१५</strong></td>
+                            <td><strong>माहिती मिळवण्यासाठी नागरिकांना उपलब्ध असलेल्या सुविधा</strong></td>
+                            <td>• ग्रामपंचायत धावरी बु. कार्यालयात नागरिकांसाठी <strong>सूचना फलक (Notice Board)</strong> उपलब्ध आहे.<br>• कार्यालयीन कामकाजाच्या दिवशी (सोमवार ते शनिवार, सकाळी १०:०० ते सायंकाळी ५:४५ वाजेपर्यंत) नागरिक कार्यालयात येऊन विहित शुल्क भरून अभिलेखांची पाहणी करू शकतात.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>१६</strong></td>
+                            <td><strong>जनमाहिती अधिकाऱ्यांची नावे व तपशील</strong></td>
+                            <td>• <strong>जनमाहिती अधिकारी (PIO):</strong> श्री तुळशीदास विठ्ठलराव वनसागर, ग्रामपंचायत अधिकारी, ग्रा.पं. धावरी बु., ता. भोकर, जि. नांदेड — मोबाईल: ७३८५९४८१४२<br>• <strong>सहाय्यक जनमाहिती अधिकारी (APIO):</strong> श्री प्रकाश सुभाष साईनवार, संगणक परिचालक, ग्रा.पं. धावरी बु. — मोबाईल: ७३८५६४६४५६<br>• <strong>प्रथम अपिलीय अधिकारी (First Appellate Authority):</strong> विस्तार अधिकारी (पंचायत), पंचायत समिती भोकर, ता. भोकर, जि. नांदेड.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>१७</strong></td>
+                            <td><strong>विहित केलेली इतर माहिती</strong></td>
+                            <td>• मागील वर्षाचा वार्षिक प्रशासनिक अहवाल, लेखापरीक्षण अहवाल (Audit Report), ग्रामसभेचे इतिवृत्त आणि शासनाने वेळोवेळी प्रसिद्ध करण्यास सांगितलेली इतर सर्व माहिती कार्यालयात व वेबसाइटवर अद्ययावत ठेवली जाते.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="rti-note">
+                <strong>टीप:</strong> आर्थिक अंदाजपत्रक, सेवांची कालमर्यादा आणि वेतन/समिती तपशील जिथे <code>[...]</code> असे दर्शवले आहेत, तिथे प्रत्यक्ष ग्रामपंचायत दप्तरानुसार अद्ययावत माहिती भरावी तसेच स्वाक्षरी व शिक्का असलेली <code>rti-4-1-b.pdf</code> फाइल रिपॉझिटरीमध्ये अपलोड करावी.
+            </div>
+        </section>
 
         <!-- Citizen Services & Online Payment -->
         <section id="services" class="card" style="margin-bottom: 35px;">
@@ -1342,9 +1499,9 @@
                     <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, धावरी बु.</strong><br>
                     मु. धावरी बु., पोस्ट भोकर, ता. भोकर, जि. नांदेड, महाराष्ट्र - ४३१८०१</p>
                     <p><strong>तक्रार निवारण ई-मेल:</strong> <a href="mailto:gpdhavribk@gmail.com">gpdhavribk@gmail.com</a></p>
-                    <p><strong>कार्यालयीन ई-मेल:</strong> <a href="mailto:gpdhawaribk.bhokar@gmail.com">gpdhawaribk.bhokar@gmail.com</a></p>
+                    <p><strong>कार्यालयीन ई-मेल:</strong> <a href="mailto:GPDHAVRIBK@GMAIL.COM">GPDHAVRIBK@GMAIL.COM</a> / <a href="mailto:gpdhawaribk.bhokar@gmail.com">gpdhawaribk.bhokar@gmail.com</a></p>
                     <p><strong>तक्रार निवारण एस्कलेशन:</strong><br>
-                    १. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>
+                    १. स्तर १: ग्रामपंचायत अधिकारी / प्रशासक (७ दिवसांत निराकरण)<br>
                     २. स्तर २: गटविकास अधिकारी, पंचायत समिती भोकर</p>
                     <br>
                     <h4>सोशल मीडिया जोडणी (RDD & GP)</h4>
@@ -1373,6 +1530,7 @@
                     <li><a href="#gallery">• उपक्रम व सभा फोटो</a></li>
                     <li><a href="#dashboard">• प्रगती डॅशबोर्ड</a></li>
                     <li><a href="#projects">• प्रमुख विकास कामे</a></li>
+                    <li><a href="#rti-4-1-b">• माहितीचा अधिकार कलम ४(१)(ख)</a></li>
                 </ul>
             </div>
             <div>
@@ -1654,9 +1812,9 @@
 
             const rawQuery = inputEl.value.trim();
             const query = rawQuery.toLowerCase();
-            const itemSelectors = '.stat-card, .gallery-card, #projectsTable tbody tr, .card li, .progress-item';
+            const itemSelectors = '.stat-card, .gallery-card, #projectsTable tbody tr, #rtiTable tbody tr, .card li, .progress-item';
             const items = document.querySelectorAll(itemSelectors);
-            const cards = document.querySelectorAll('.container .card, #projectsTable');
+            const cards = document.querySelectorAll('.container .card, #projectsTable, #rtiTable');
 
             if (!query) {
                 items.forEach(item => item.classList.remove('search-hidden'));
