@@ -39,6 +39,15 @@
             cursor: pointer;
         }
 
+        /* Search highlight in yellow */
+        mark.search-highlight {
+            background-color: #fef08a;
+            color: #0f172a;
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
         /* Top Government Bar */
         .top-bar {
             background-color: #07364b;
@@ -802,7 +811,7 @@
         </marquee>
     </div>
 
-    <!-- Hero Section with Green Background + GP Building Photo -->
+    <!-- Hero Section with Green Background + GP Photo -->
     <section id="home" class="hero">
         <div class="hero-inner">
             <div>
@@ -1283,12 +1292,92 @@
             searchWebsite();
         }
 
+        function removeHighlights(rootEl) {
+            const scope = rootEl || document.querySelector('.container');
+            if (!scope) return;
+
+            scope.querySelectorAll('mark.search-highlight').forEach(mark => {
+                const parent = mark.parentNode;
+                if (!parent) return;
+                parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                parent.normalize();
+            });
+        }
+
+        function isElementVisible(el) {
+            let curr = el;
+            while (curr && curr !== document.body) {
+                const style = window.getComputedStyle(curr);
+                if (style.display === 'none' || style.visibility === 'hidden') {
+                    return false;
+                }
+                curr = curr.parentElement;
+            }
+            return true;
+        }
+
+        function highlightMatchesInContainer(containerEl, rawQuery) {
+            if (!rawQuery || !containerEl) return;
+
+            const lowerQuery = rawQuery.toLowerCase();
+            const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    if (!node.nodeValue || !node.nodeValue.trim()) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    const parent = node.parentElement;
+                    if (!parent) return NodeFilter.FILTER_REJECT;
+                    if (parent.closest('mark.search-highlight, script, style, input, textarea, select, option, button, marquee')) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    if (!isElementVisible(parent)) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            });
+
+            const textNodes = [];
+            let currentNode;
+            while ((currentNode = walker.nextNode())) {
+                textNodes.push(currentNode);
+            }
+
+            textNodes.forEach(textNode => {
+                const original = textNode.nodeValue;
+                const lower = original.toLowerCase();
+                let searchFrom = 0;
+                let idx = lower.indexOf(lowerQuery, searchFrom);
+                if (idx === -1) return;
+
+                const frag = document.createDocumentFragment();
+                while (idx !== -1) {
+                    if (idx > searchFrom) {
+                        frag.appendChild(document.createTextNode(original.slice(searchFrom, idx)));
+                    }
+                    const mark = document.createElement('mark');
+                    mark.className = 'search-highlight';
+                    mark.textContent = original.slice(idx, idx + rawQuery.length);
+                    frag.appendChild(mark);
+
+                    searchFrom = idx + rawQuery.length;
+                    idx = lower.indexOf(lowerQuery, searchFrom);
+                }
+                if (searchFrom < original.length) {
+                    frag.appendChild(document.createTextNode(original.slice(searchFrom)));
+                }
+
+                if (textNode.parentNode) {
+                    textNode.parentNode.replaceChild(frag, textNode);
+                }
+            });
+        }
+
         function getVisibleText(el) {
             return Array.from(el.querySelectorAll('*'))
                 .filter(node => {
                     if (node.children.length > 0) return false;
-                    const style = window.getComputedStyle(node);
-                    return style.display !== 'none' && style.visibility !== 'hidden';
+                    return isElementVisible(node);
                 })
                 .map(node => node.textContent)
                 .join(' ')
@@ -1300,9 +1389,13 @@
         function searchWebsite() {
             const inputEl = document.getElementById('searchInput');
             const statusEl = document.getElementById('searchStatus');
+            const containerEl = document.querySelector('.container');
             if (!inputEl) return;
 
-            const query = inputEl.value.trim().toLowerCase();
+            removeHighlights(containerEl);
+
+            const rawQuery = inputEl.value.trim();
+            const query = rawQuery.toLowerCase();
             const itemSelectors = '.stat-card, .gallery-card, #projectsTable tbody tr, .card li, .progress-item';
             const items = document.querySelectorAll(itemSelectors);
             const cards = document.querySelectorAll('.container .card, #projectsTable');
@@ -1317,7 +1410,6 @@
                 return;
             }
 
-            // आधी सर्व items तपासा
             items.forEach(item => {
                 const text = getVisibleText(item) || (item.textContent || '').toLowerCase();
                 if (text.includes(query)) {
@@ -1327,7 +1419,6 @@
                 }
             });
 
-            // त्यानंतर प्रत्येक card किंवा table मध्ये काही जुळले आहे का ते तपासा
             let matchedCardsCount = 0;
 
             cards.forEach(card => {
@@ -1338,7 +1429,6 @@
                 if (hasMatchingChildItem || cardText.includes(query)) {
                     card.classList.remove('search-hidden');
                     matchedCardsCount++;
-                    // जर card चा मजकूर थेट जुळला असेल तर त्यातील items लपवू नका
                     if (cardText.includes(query) && !hasMatchingChildItem) {
                         card.querySelectorAll(itemSelectors).forEach(child => child.classList.remove('search-hidden'));
                     }
@@ -1347,11 +1437,15 @@
                 }
             });
 
+            highlightMatchesInContainer(containerEl, rawQuery);
+
+            const highlightCount = containerEl ? containerEl.querySelectorAll('mark.search-highlight').length : 0;
+
             if (statusEl) {
                 statusEl.style.display = 'block';
                 statusEl.textContent = matchedCardsCount > 0
-                    ? `"${inputEl.value.trim()}" साठी ${matchedCardsCount} विभागात माहिती सापडली.`
-                    : `"${inputEl.value.trim()}" साठी कोणतीही माहिती आढळली नाही.`;
+                    ? `"${rawQuery}" साठी ${matchedCardsCount} विभागात ${highlightCount} ठिकाणी शब्द हायलाइट केला.`
+                    : `"${rawQuery}" साठी कोणतीही माहिती आढळली नाही.`;
             }
         }
 
