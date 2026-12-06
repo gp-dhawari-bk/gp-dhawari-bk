@@ -608,6 +608,82 @@
             background-color: var(--accent);
         }
 
+        .btn-accent:hover {
+            background-color: #1f8a4c;
+        }
+
+        /* Token Receipt / Summary Card */
+        .token-receipt {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 8px;
+            background-color: #f0fdf4;
+            border: 2px solid #22c55e;
+            color: #0f172a;
+        }
+
+        .token-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px dashed #86efac;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .token-badge {
+            background-color: var(--green-dark);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 0.4px;
+        }
+
+        .token-row {
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .token-status {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .token-actions {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media print {
+            body.printing-token * {
+                visibility: hidden;
+            }
+            body.printing-token #tokenSummaryCard,
+            body.printing-token #tokenSummaryCard * {
+                visibility: visible;
+            }
+            body.printing-token #tokenSummaryCard {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                border: 2px solid #0f172a;
+                background: #ffffff;
+            }
+            body.printing-token .token-actions {
+                display: none !important;
+            }
+        }
+
         /* Lightbox Modal for Photos */
         .lightbox-modal {
             display: none;
@@ -1183,35 +1259,62 @@
             <h3 class="lang-mr">१०. नागरिक तक्रार निवारण, अभिप्राय (Feedback) व स्वयंसेवक सहभाग</h3>
             <h3 class="lang-en hidden">10. Citizen Grievance Redressal, Feedback & Collaboration</h3>
             <div class="grid-2" style="margin-bottom: 0;">
-                <form action="https://formspree.io/f/mqpbkkbk" method="POST">
-                    <div class="form-group">
-                        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
-                        <input type="text" name="name" required placeholder="उदा. रमेश पाटील">
+                <div>
+                    <form id="grievanceForm" action="https://formsubmit.co/ajax/gpdhavribk@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
+                        <input type="hidden" name="token_id" id="grievanceTokenInput">
+                        <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत धावरी बु.">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <div class="form-group">
+                            <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
+                            <input type="text" name="name" id="grievanceName" required placeholder="उदा. रमेश पाटील">
+                        </div>
+                        <div class="form-group">
+                            <label>मोबाईल क्रमांक / Mobile Number *</label>
+                            <input type="tel" name="mobile" id="grievanceMobile" required placeholder="१० अंकी मोबाईल नंबर">
+                        </div>
+                        <div class="form-group">
+                            <label>प्रकार निवडा / Category *</label>
+                            <select name="category" id="grievanceCategory">
+                                <option value="तक्रार - पाणीपुरवठा / स्वच्छता / दिवाबत्ती">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
+                                <option value="गावाच्या विकासासाठी सूचना / अभिप्राय">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
+                                <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>सविस्तर तपशील / Message *</label>
+                            <textarea name="message" id="grievanceMessage" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" id="grievanceSubmitBtn">ऑनलाइन नोंदवा / Submit</button>
+                    </form>
+
+                    <!-- Token Receipt & Summary Card -->
+                    <div id="tokenSummaryCard" class="token-receipt" style="display: none;">
+                        <div class="token-header">
+                            <strong>✅ तक्रार नोंदणी पावती व सारांश</strong>
+                            <span class="token-badge" id="displayTokenId"></span>
+                        </div>
+                        <div class="token-row"><strong>ग्रामपंचायत:</strong> धावरी बु., ता. भोकर, जि. नांदेड</div>
+                        <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> <span id="displayTokenTime"></span></div>
+                        <div class="token-row"><strong>नागरिकाचे नाव:</strong> <span id="displayTokenName"></span></div>
+                        <div class="token-row"><strong>मोबाईल क्रमांक:</strong> <span id="displayTokenMobile"></span></div>
+                        <div class="token-row"><strong>प्रकार:</strong> <span id="displayTokenCategory"></span></div>
+                        <div class="token-row"><strong>तक्रार तपशील:</strong> <span id="displayTokenMessage"></span></div>
+                        <div class="token-status" id="displayTokenEmailStatus"></div>
+
+                        <div class="token-actions">
+                            <button type="button" class="btn" onclick="printTokenReceipt()">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
+                            <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 पावती डाउनलोड करा (.TXT)</button>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>मोबाईल क्रमांक / Mobile Number *</label>
-                        <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
-                    </div>
-                    <div class="form-group">
-                        <label>प्रकार निवडा / Category *</label>
-                        <select name="category">
-                            <option value="तक्रार - पाणीपुरवठा / स्वच्छता / दिवाबत्ती">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
-                            <option value="गावाच्या विकासासाठी सूचना / अभिप्राय">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
-                            <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>सविस्तर तपशील / Message *</label>
-                        <textarea name="message" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
-                    </div>
-                    <button type="submit" class="btn">ऑनलाइन नोंदवा / Submit</button>
-                </form>
+                </div>
 
                 <div>
                     <h4>संपर्क व कार्यालयीन पत्ता</h4>
                     <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, धावरी बु.</strong><br>
                     मु. धावरी बु., पोस्ट भोकर, ता. भोकर, जि. नांदेड, महाराष्ट्र - ४३१८०१</p>
-                    <p><strong>ई-मेल:</strong> gpdhawaribk.bhokar@gmail.com</p>
+                    <p><strong>तक्रार निवारण ई-मेल:</strong> <a href="mailto:gpdhavribk@gmail.com">gpdhavribk@gmail.com</a></p>
+                    <p><strong>कार्यालयीन ई-मेल:</strong> <a href="mailto:gpdhawaribk.bhokar@gmail.com">gpdhawaribk.bhokar@gmail.com</a></p>
                     <p><strong>तक्रार निवारण एस्कलेशन:</strong><br>
                     १. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>
                     २. स्तर २: गटविकास अधिकारी, पंचायत समिती भोकर</p>
@@ -1271,6 +1374,133 @@
 
     <script>
         let currentLang = 'mr';
+        const GRIEVANCE_EMAIL = 'gpdhavribk@gmail.com';
+        let lastReceiptData = null;
+
+        function generateTokenId() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `GPDB-${yyyy}${mm}${dd}-${rand}`;
+        }
+
+        function printTokenReceipt() {
+            const summaryCard = document.getElementById('tokenSummaryCard');
+            if (!summaryCard || summaryCard.style.display === 'none') return;
+
+            document.body.classList.add('printing-token');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('printing-token');
+            }, 300);
+        }
+
+        function downloadTokenReceipt() {
+            if (!lastReceiptData) return;
+
+            const content = [
+                '============================================================',
+                'ग्रामपंचायत धावरी बु., ता. भोकर, जि. नांदेड - ४३१८०१',
+                'नागरिक तक्रार नोंदणी पावती',
+                '============================================================',
+                `टोकन क्रमांक (Token ID) : ${lastReceiptData.tokenId}`,
+                `नोंदणी दिनांक व वेळ     : ${lastReceiptData.time}`,
+                `नागरिकाचे नाव           : ${lastReceiptData.name}`,
+                `मोबाईल क्रमांक          : ${lastReceiptData.mobile}`,
+                `प्रकार                  : ${lastReceiptData.category}`,
+                `तक्रार तपशील           : ${lastReceiptData.message}`,
+                `प्राप्तकर्ता ई-मेल       : ${GRIEVANCE_EMAIL}`,
+                '============================================================'
+            ].join('\n');
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${lastReceiptData.tokenId}-Pavti.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        async function submitGrievanceWithToken(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('grievanceForm');
+            const submitBtn = document.getElementById('grievanceSubmitBtn');
+            const name = document.getElementById('grievanceName')?.value.trim() || '';
+            const mobile = document.getElementById('grievanceMobile')?.value.trim() || '';
+            const category = document.getElementById('grievanceCategory')?.value || '';
+            const message = document.getElementById('grievanceMessage')?.value.trim() || '';
+
+            if (!name || !mobile || !message) return false;
+
+            const tokenId = generateTokenId();
+            const nowText = new Date().toLocaleString('mr-IN', {
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            });
+
+            lastReceiptData = {
+                tokenId,
+                time: nowText,
+                name,
+                mobile,
+                category,
+                message
+            };
+
+            document.getElementById('grievanceTokenInput').value = tokenId;
+            document.getElementById('grievanceSubject').value = `[${tokenId}] [धावरी बु.] ${category} - ${name}`;
+
+            const summaryCard = document.getElementById('tokenSummaryCard');
+            const emailStatusEl = document.getElementById('displayTokenEmailStatus');
+
+            document.getElementById('displayTokenId').textContent = `टोकन: ${tokenId}`;
+            document.getElementById('displayTokenTime').textContent = nowText;
+            document.getElementById('displayTokenName').textContent = name;
+            document.getElementById('displayTokenMobile').textContent = mobile;
+            document.getElementById('displayTokenCategory').textContent = category;
+            document.getElementById('displayTokenMessage').textContent = message;
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'पाठवत आहे...';
+            }
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await response.json();
+
+                if (response.ok && (result.success === 'true' || result.success === true)) {
+                    emailStatusEl.textContent = `तक्रार यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ईमेलवर पाठवली आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
+                    form.reset();
+                } else {
+                    emailStatusEl.textContent = `तक्रार नोंदवली आहे; ईमेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा (पहिल्यांदा सबमिट केल्यास Activate ईमेल कन्फर्म करा).`;
+                }
+            } catch (err) {
+                emailStatusEl.textContent = `नेटवर्क तपासणी आवश्यक: ${GRIEVANCE_EMAIL} वर ईमेल पाठवताना अडचण आल्यास पुन्हा प्रयत्न करा.`;
+            } finally {
+                if (summaryCard) {
+                    summaryCard.style.display = 'block';
+                    summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'ऑनलाइन नोंदवा / Submit';
+                }
+            }
+
+            return false;
+        }
 
         function toggleLanguage() {
             const mrElements = document.querySelectorAll('.lang-mr');
