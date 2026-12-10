@@ -1,1 +1,498 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ग्रामपंचायत अधिकृत संकेतस्थळ | मुख्यमंत्री समृद्ध पंचायतराज अभियान</title>
+    <style>
+        :root {
+            --primary: #1a365d;      /* शासकीय गडद निळा */
+            --secondary: #e65100;    /* भगवा/केशरी हायलाईट */
+            --green: #2e7d32;        /* प्रगती दर्शक हिरवा */
+            --bg-light: #f4f7f6;
+            --text-dark: #222;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
 
+        /* Top Bar */
+        .top-strip {
+            background: #0f2342;
+            color: var(--white);
+            padding: 6px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .lang-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--secondary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .emblem {
+            width: 55px; height: 55px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 0.8rem; text-align: center;
+        }
+        .gp-title h1 { color: var(--primary); font-size: 1.5rem; }
+        .gp-title p { color: #555; font-size: 0.9rem; }
+        .search-box input {
+            padding: 7px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav { background: var(--primary); padding: 0 5%; }
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; }
+        nav ul li a {
+            display: block;
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { background: var(--secondary); }
+
+        /* News Ticker */
+        .ticker-wrap {
+            background: #fff3e0;
+            border-bottom: 1px solid #ffe0b2;
+            padding: 8px 5%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ticker-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.82), rgba(26, 54, 93, 0.82)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 60px 5%;
+        }
+        .hero h2 { font-size: 2.2rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 20px; }
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            padding: 10px 22px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .section-title {
+            color: var(--primary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 12px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        /* Quick Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-top: 3px solid var(--primary);
+        }
+        .stat-card h3 { font-size: 1.8rem; color: var(--secondary); }
+        .stat-card p { font-size: 0.9rem; color: #555; font-weight: 600; }
+
+        /* 3-Column Dashboard (Notices, Progress, Dignitaries) */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        .card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .card h4 {
+            color: var(--primary);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .notice-list li {
+            list-style: none;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 0.92rem;
+        }
+
+        /* Progress Bars */
+        .progress-item { margin-bottom: 15px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+        .progress-bar-bg { background: #e0e0e0; height: 10px; border-radius: 5px; overflow: hidden; }
+        .progress-fill { background: var(--green); height: 100%; border-radius: 5px; }
+
+        /* Dignitaries */
+        .dignitary-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 6px;
+        }
+        .avatar {
+            width: 45px; height: 45px;
+            background: #cfd8dc;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: var(--primary);
+        }
+
+        /* Projects & Services */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        .badge-done { background: #e8f5e9; color: var(--green); padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .badge-ongoing { background: #fff3e0; color: var(--secondary); padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+
+        /* Grievance Form */
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.9rem; margin-bottom: 4px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 35px 5% 15px;
+            margin-top: 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        .footer-grid h4 { color: #ffcc80; margin-bottom: 10px; }
+        .footer-grid p, .footer-grid a { color: #e0e0e0; font-size: 0.9rem; text-decoration: none; display: block; margin-bottom: 5px; }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 15px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Strip -->
+    <div class="top-strip">
+        <span data-mr="महाराष्ट्र शासन | ग्राम विकास विभाग" data-en="Government of Maharashtra | Rural Development Department">महाराष्ट्र शासन | ग्राम विकास विभाग</span>
+        <div>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-area">
+            <div class="emblem">शासन<br>लोगो</div>
+            <div class="gp-title">
+                <h1 data-mr="ग्रामपंचायत कार्यालय (आपले गाव)" data-en="Gram Panchayat Office (Your Village)">ग्रामपंचायत कार्यालय (आपले गाव)</h1>
+                <p data-mr="पंचायत समिती, जिल्हा परिषद | मुख्यमंत्री समृद्ध पंचायतराज अभियान" data-en="Panchayat Samiti, Zilla Parishad | CM Samruddha Panchayat Raj Abhiyan">पंचायत समिती, जिल्हा परिषद | मुख्यमंत्री समृद्ध पंचायतराज अभियान</p>
+            </div>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="माहिती शोधा / Search...">
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home" data-mr="मुख्यपृष्ठ" data-en="Home">मुख्यपृष्ठ</a></li>
+            <li><a href="#dashboard" data-mr="प्रगती डॅशबोर्ड" data-en="Progress Dashboard">प्रगती डॅशबोर्ड</a></li>
+            <li><a href="#projects" data-mr="विकास कामे" data-en="Development Works">विकास कामे</a></li>
+            <li><a href="#schemes" data-mr="शासकीय योजना" data-en="Govt Schemes">शासकीय योजना</a></li>
+            <li><a href="#services" data-mr="नागरिक सेवा व तक्रार" data-en="Citizen Services">नागरिक सेवा व तक्रार</a></li>
+            <li><a href="#contact" data-mr="संपर्क" data-en="Contact">संपर्क</a></li>
+        </ul>
+    </nav>
+
+    <!-- News Ticker -->
+    <div class="ticker-wrap">
+        <span class="ticker-badge" data-mr="ताज्या सूचना" data-en="LATEST ALERTS">ताज्या सूचना</span>
+        <marquee behavior="scroll" direction="left" data-mr="येत्या रविवारी सकाळी १०:०० वाजता ग्रामपंचायत कार्यालयात विशेष ग्रामसभा आयोजित करण्यात आली आहे. | घरपट्टी व पाणीपट्टी ऑनलाइन भरण्याची सुविधा सुरू झाली आहे." data-en="Special Gram Sabha is scheduled this Sunday at 10:00 AM at Gram Panchayat Office. | Online House & Water Tax payment is now live.">
+            येत्या रविवारी सकाळी १०:०० वाजता ग्रामपंचायत कार्यालयात विशेष ग्रामसभा आयोजित करण्यात आली आहे. | घरपट्टी व पाणीपट्टी ऑनलाइन भरण्याची सुविधा सुरू झाली आहे.
+        </marquee>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="home">
+        <h2 data-mr="स्मार्ट व्हिलेज, सशक्त ग्रामस्थ" data-en="Smart Village, Empowered People">स्मार्ट व्हिलेज, सशक्त ग्रामस्थ</h2>
+        <p data-mr="पारदर्शक कारभार, डिजिटल ग्रामपंचायत आणि शाश्वत ग्रामविकासाच्या दिशेने आमची वाटचाल." data-en="Moving towards transparent governance, digital Gram Panchayat, and sustainable rural development.">पारदर्शक कारभार, डिजिटल ग्रामपंचायत आणि शाश्वत ग्रामविकासाच्या दिशेने आमची वाटचाल.</p>
+        <a href="#services" class="btn-primary" data-mr="ऑनलाइन दाखले व तक्रार नोंदवा" data-en="Apply for Certificates / Grievance">ऑनलाइन दाखले व तक्रार नोंदवा</a>
+    </section>
+
+    <div class="container">
+        <!-- Quick Stats -->
+        <h3 class="section-title" data-mr="गाव एक दृष्टिक्षेपात (त्वरित माहिती)" data-en="Village at a Glance (Quick Stats)">गाव एक दृष्टिक्षेपात (त्वरित माहिती)</h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>२,४५०</h3>
+                <p data-mr="एकूण लोकसंख्या" data-en="Total Population">एकूण लोकसंख्या</p>
+            </div>
+            <div class="stat-card">
+                <h3>५२०</h3>
+                <p data-mr="एकूण कुटुंबे (घरसंख्या)" data-en="Total Households">एकूण कुटुंबे (घरसंख्या)</p>
+            </div>
+            <div class="stat-card">
+                <h3>८६%</h3>
+                <p data-mr="साक्षरता दर" data-en="Literacy Rate">साक्षरता दर</p>
+            </div>
+            <div class="stat-card">
+                <h3>०४</h3>
+                <p data-mr="एकूण प्रभाग (वॉर्ड)" data-en="Total Wards">एकूण प्रभाग (वॉर्ड)</p>
+            </div>
+            <div class="stat-card">
+                <h3>१००%</h3>
+                <p data-mr="हर घर नळजोडणी" data-en="Tap Water Coverage">हर घर नळजोडणी</p>
+            </div>
+        </div>
+
+        <!-- 3-Column Dashboard -->
+        <div class="dash-grid" id="dashboard">
+            <!-- Notices -->
+            <div class="card">
+                <h4 data-mr="📢 घोषणा आणि परिपत्रके" data-en="📢 Announcements & Circulars">📢 घोषणा आणि परिपत्रके</h4>
+                <ul class="notice-list">
+                    <li>📄 <a href="#">मासिक ग्रामसभा नोटीस व विषयपत्रिका (PDF)</a></li>
+                    <li>📄 <a href="#">१५ वा वित्त आयोग वार्षिक कृती आराखडा</a></li>
+                    <li>📄 <a href="#">प्रधानमंत्री आवास योजना पात्र लाभार्थी यादी</a></li>
+                    <li>📄 <a href="#">नमुना नंबर ८ कर आकारणी जाहीर नोटीस</a></li>
+                    <li>📄 <a href="#">स्वच्छता व प्लास्टिक बंदी अभियान परिपत्रक</a></li>
+                </ul>
+            </div>
+
+            <!-- Progress Meter -->
+            <div class="card">
+                <h4 data-mr="📊 समृद्ध पंचायत प्रगती मीटर" data-en="📊 Village Progress Meter">📊 समृद्ध पंचायत प्रगती मीटर</h4>
+                <div class="progress-item">
+                    <div class="progress-label"><span>हर घर नळजोडणी (जलजीवन मिशन)</span><span>१००%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>स्वच्छतागृह व कचरा संकलन</span><span>९५%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>सौर पथदिवे (Solar Street Lights)</span><span>८५%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>निधी खर्च पारदर्शकता (eGramSwaraj)</span><span>९०%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 90%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Dignitaries & Leadership -->
+            <div class="card">
+                <h4 data-mr="🏛️ पदाधिकारी व प्रशासन" data-en="🏛️ Leadership & Administration">🏛️ पदाधिकारी व प्रशासन</h4>
+                <div class="dignitary-item">
+                    <div class="avatar">सरपंच</div>
+                    <div>
+                        <strong>मा. सरपंच महोदय</strong>
+                        <p style="font-size:0.85rem; color:#555;">ग्रामपंचायत प्रमुख</p>
+                    </div>
+                </div>
+                <div class="dignitary-item">
+                    <div class="avatar">उप</div>
+                    <div>
+                        <strong>मा. उपसरपंच महोदय</strong>
+                        <p style="font-size:0.85rem; color:#555;">ग्रामपंचायत पदाधिकारी</p>
+                    </div>
+                </div>
+                <div class="dignitary-item">
+                    <div class="avatar">सचिव</div>
+                    <div>
+                        <strong>ग्रामविकास अधिकारी / ग्रामसेवक</strong>
+                        <p style="font-size:0.85rem; color:#555;">प्रशासकीय प्रमुख</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Projects -->
+        <h3 class="section-title" id="projects" data-mr="प्रमुख विकास कामे आणि प्रकल्प" data-en="Key Projects & Infrastructure">प्रमुख विकास कामे आणि प्रकल्प</h3>
+        <div class="projects-grid">
+            <div class="card">
+                <span class="badge-done">पूर्ण झालेले काम</span>
+                <h4 style="margin-top:8px; border:none;">सिमेंट काँक्रीट (CC) रस्ता व बंदिस्त गटार</h4>
+                <p style="font-size:0.9rem; color:#555;">योजना: १५ वा वित्त आयोग | खर्च: ₹ ५,००,०००/-</p>
+                <p style="font-size:0.85rem; margin-top:8px;">प्रभाग क्र. २ मधील मुख्य अंतर्गत रस्ता पूर्ण झाल्यामुळे पावसाळ्यात होणारी चिखलाची समस्या कायमची सुटली आहे.</p>
+            </div>
+            <div class="card">
+                <span class="badge-ongoing">काम सुरू आहे</span>
+                <h4 style="margin-top:8px; border:none;">डिजिटल अंगणवाडी व शाळा नूतनीकरण</h4>
+                <p style="font-size:0.9rem; color:#555;">योजना: जिल्हा परिषद निधी | प्रगती: ७५%</p>
+                <p style="font-size:0.85rem; margin-top:8px;">लहान मुलांसाठी ई-लर्निंग सुविधा, स्वच्छ पिण्याचे पाणी आणि बोलक्या भिंतींचे काम प्रगतीपथावर आहे.</p>
+            </div>
+            <div class="card">
+                <span class="badge-done">पूर्ण झालेले काम</span>
+                <h4 style="margin-top:8px; border:none;">गावात एलईडी व सोलर पथदिवे बसविणे</h4>
+                <p style="font-size:0.9rem; color:#555;">योजना: ग्रामनिधी | एकूण दिवे: ४५</p>
+                <p style="font-size:0.85rem; margin-top:8px;">संपूर्ण गावातील मुख्य चौक आणि गल्ल्यांमध्ये रात्रीच्या सुरक्षिततेसाठी सौर पथदिवे कार्यान्वित.</p>
+            </div>
+        </div>
+
+        <!-- Citizen Services & Grievance Form -->
+        <h3 class="section-title" id="services" data-mr="नागरिक सेवा आणि ऑनलाइन तक्रार निवारण" data-en="Citizen Services & Grievance Redressal">नागरिक सेवा आणि ऑनलाइन तक्रार निवारण</h3>
+        <div class="dash-grid">
+            <div class="card" id="schemes">
+                <h4>📑 ऑनलाइन दाखले व प्रमुख योजना</h4>
+                <ul class="notice-list">
+                    <li>✅ <strong>जन्म / मृत्यू / विवाह नोंदणी दाखला</strong> (आपले सरकार पोर्टल)</li>
+                    <li>✅ <strong>नमुना नं. ८ मालमत्ता उतारा</strong> (घरपट्टी पावती)</li>
+                    <li>✅ <strong>दारिद्र्यरेषेखालील (BPL) दाखला व रहिवासी प्रमाणपत्र</strong></li>
+                    <li>✅ <strong>मनरेगा (MGNREGS) जॉब कार्ड व कामाची मागणी</strong></li>
+                    <li>✅ <strong>लाडकी बहीण योजना व कृषी सन्मान निधी मदत कक्ष</strong></li>
+                </ul>
+                <br>
+                <p style="font-size:0.9rem; background:#e3f2fd; padding:10px; border-radius:5px;">
+                    <strong>आपत्कालीन संपर्क:</strong> पोलीस: ११२ | रुग्णवाहिका: १०८ | महावितरण: १९१२
+                </p>
+            </div>
+
+            <div class="card">
+                <h4>✍️ ऑनलाइन तक्रार / सूचना नोंदवा</h4>
+                <form onsubmit="submitComplaint(event)">
+                    <div class="form-group">
+                        <label>नागरिकाचे पूर्ण नाव:</label>
+                        <input type="text" id="cname" required placeholder="उदा. राजेश पाटील">
+                    </div>
+                    <div class="form-group">
+                        <label>मोबाईल क्रमांक:</label>
+                        <input type="tel" id="cphone" required placeholder="१० अंकी मोबाईल नंबर">
+                    </div>
+                    <div class="form-group">
+                        <label>तक्रारीचा प्रकार:</label>
+                        <select id="ctype">
+                            <option>पाणीपुरवठा समस्या</option>
+                            <option>रस्त्यावरील दिवाबत्ती (Street Light)</option>
+                            <option>स्वच्छता व गटार सफाई</option>
+                            <option>रस्ता दुरुस्ती / अतिक्रमण</option>
+                            <option>इतर सूचना / अभिप्राय</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>तक्रारीचा तपशील:</label>
+                        <textarea rows="3" id="cdesc" required placeholder="तुमची तक्रार थोडक्यात लिहा..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;">तक्रार सबमिट करा (Submit)</button>
+                </form>
+                <p id="formMsg" style="margin-top:10px; color:green; font-weight:bold; font-size:0.9rem;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <h4>ग्रामपंचायत कार्यालय</h4>
+                <p>मु. पो. आपले गाव, ता. भोकर, जि. नांदेड, महाराष्ट्र</p>
+                <p>कामकाजाची वेळ: सकाळी १०:०० ते सायं. ५:४५ (शासकीय सुट्ट्या वगळून)</p>
+                <p>ईमेल: gp.office@maharashtra.gov.in</p>
+            </div>
+            <div>
+                <h4>महत्त्वाचे दुवे (Sitemap)</h4>
+                <a href="#home">मुख्यपृष्ठ (Home)</a>
+                <a href="#dashboard">माझे गाव, माझी प्रगती डॅशबोर्ड</a>
+                <a href="#projects">विकास कामे व निधी पारदर्शकता</a>
+                <a href="#services">नागरिक तक्रार निवारण</a>
+            </div>
+            <div>
+                <h4>सोशल मीडिया व शासकीय पोर्टल्स</h4>
+                <a href="https://egramswaraj.gov.in" target="_blank">eGramSwaraj पोर्टल</a>
+                <a href="https://aaplesarkar.mahaonline.gov.in" target="_blank">आपले सरकार सेवा केंद्र</a>
+                <a href="#">ग्रामपंचायत अधिकृत Facebook / Instagram</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © २०२६ ग्रामपंचायत अधिकृत संकेतस्थळ | ग्राम विकास विभाग, महाराष्ट्र शासन मार्गदर्शक तत्त्वांनुसार विकसित.
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'mr';
+        function toggleLanguage() {
+            currentLang = currentLang === 'mr' ? 'en' : 'mr';
+            document.getElementById('langBtn').innerText = currentLang === 'mr' ? 'English' : 'मराठी';
+            
+            document.querySelectorAll('[data-mr]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        function submitComplaint(e) {
+            e.preventDefault();
+            const token = "GP-" + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('formMsg').innerText = 
+                `धन्यवाद! तुमची तक्रार यशस्वीरित्या नोंदवली गेली आहे. तुमचा टोकन क्रमांक: ${token}`;
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
